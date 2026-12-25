@@ -36,15 +36,16 @@
     }
 
     body.screen-shake {
-      animation: screenShake 0.36s cubic-bezier(.36,.07,.19,.97);
+      animation: screenShake 0.44s cubic-bezier(.36,.07,.19,.97);
     }
 
     @keyframes screenShake {
       0%, 100% { transform: translate3d(0, 0, 0); }
-      20% { transform: translate3d(-6px, 4px, 0); }
-      45% { transform: translate3d(6px, -4px, 0); }
-      70% { transform: translate3d(-4px, -2px, 0); }
-      90% { transform: translate3d(3px, 2px, 0); }
+      15% { transform: translate3d(-8px, 5px, 0); }
+      35% { transform: translate3d(8px, -5px, 0); }
+      55% { transform: translate3d(-6px, -3px, 0); }
+      75% { transform: translate3d(5px, 3px, 0); }
+      90% { transform: translate3d(-2px, 1px, 0); }
     }
 
     .card {
@@ -68,14 +69,14 @@
     }
 
     .card.shake {
-      animation: cardShake 0.32s ease;
+      animation: cardShake 0.34s ease;
     }
 
     @keyframes cardShake {
       0%, 100% { transform: translate(0, 0); }
-      25% { transform: translate(-5px, 3px); }
-      55% { transform: translate(5px, -3px); }
-      80% { transform: translate(-2px, 2px); }
+      22% { transform: translate(-6px, 4px); }
+      50% { transform: translate(6px, -4px); }
+      78% { transform: translate(-3px, 2px); }
     }
 
     h1 {
@@ -162,7 +163,7 @@
       font-size: 17px;
       color: var(--muted);
       background: #fcf8f5;
-      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.18s ease;
     }
 
     .dot.filled {
@@ -189,54 +190,66 @@
       box-shadow: 0 2px 6px rgba(21, 128, 61, 0.35);
     }
 
+    .dot.ink-hit {
+      transform: scale(0.9);
+      animation: dotPress 0.32s ease-out;
+    }
+
+    @keyframes dotPress {
+      0% { transform: scale(0.84); }
+      55% { transform: scale(1.13); }
+      100% { transform: scale(1); }
+    }
+
     .dot.ink-hit::before {
       content: "";
       position: absolute;
-      inset: -6px;
+      inset: -7px;
       border-radius: 50%;
-      border: 3px solid rgba(185, 28, 28, 0.72);
-      animation: inkRing 0.55s ease-out forwards;
+      border: 3px solid rgba(185, 28, 28, 0.78);
+      animation: inkRing 0.65s ease-out forwards;
       pointer-events: none;
     }
 
     @keyframes inkRing {
       0% { transform: scale(0.75); opacity: 0.95; }
-      100% { transform: scale(1.48); opacity: 0; }
+      100% { transform: scale(1.6); opacity: 0; }
     }
 
-    /* خاتمة دائرية تنزل من فوق كبيرة وتصغر حتى تكبس على الرقم وتختفي */
+    /* خاتمة دائرية تنزل من فوق كبيرة وتصغر حتى تكبس على الرقم وتختفي فوراً */
     .stamper-overlay {
       position: fixed;
       left: 0;
       top: 0;
-      width: 96px;
-      height: 112px;
+      width: 102px;
+      height: 118px;
       pointer-events: none;
       z-index: 60;
       opacity: 0;
-      transform: translate3d(var(--start-x, 50vw), var(--start-y, -140px), 0) translate(-50%, -50%) scale(2.15) rotate(-18deg);
-      filter: drop-shadow(0 18px 22px rgba(43, 26, 22, 0.35));
+      will-change: transform, opacity;
+      transform: translate3d(var(--start-x, 50vw), var(--start-y, -140px), 0) translate(-50%, -50%) scale(2.25) rotate(-18deg);
+      filter: drop-shadow(0 18px 22px rgba(43, 26, 22, 0.38));
     }
 
     .stamper-overlay.active {
-      animation: stamperDropAndGone 0.56s cubic-bezier(.32, .05, .85, .45) forwards;
+      animation: stamperDropAndGone 0.44s cubic-bezier(.45, 0, .9, .55) forwards;
     }
 
     @keyframes stamperDropAndGone {
       0% {
         opacity: 0;
-        transform: translate3d(var(--start-x), var(--start-y), 0) translate(-50%, -50%) scale(2.2) rotate(-18deg);
+        transform: translate3d(var(--start-x), var(--start-y), 0) translate(-50%, -50%) scale(2.3) rotate(-18deg);
       }
-      16% {
+      14% {
         opacity: 1;
       }
-      84% {
+      86% {
         opacity: 1;
-        transform: translate3d(var(--target-x), var(--target-y), 0) translate(-50%, -50%) scale(0.86) rotate(-4deg);
+        transform: translate3d(var(--target-x), var(--target-y), 0) translate(-50%, -50%) scale(0.84) rotate(-3deg);
       }
       100% {
         opacity: 0;
-        transform: translate3d(var(--target-x), var(--target-y), 0) translate(-50%, -50%) scale(0.82) rotate(-4deg);
+        transform: translate3d(var(--target-x), var(--target-y), 0) translate(-50%, -50%) scale(0.8) rotate(-3deg);
       }
     }
 
@@ -279,59 +292,91 @@
       position: fixed;
       inset: 0;
       display: flex;
+      flex-direction: column;
+      gap: 10px;
       align-items: center;
       justify-content: center;
       pointer-events: none;
-      z-index: 50;
+      z-index: 55;
       opacity: 0;
-      transition: opacity 0.28s ease;
+      transition: opacity 0.35s ease;
     }
 
     .celebration-banner.show { opacity: 1; }
 
     .celebration-text {
-      color: #16a34a;
-      background: rgba(255, 255, 255, 0.96);
-      border: 2px solid #22c55e;
-      padding: 18px 36px;
-      border-radius: 26px;
-      font-size: 44px;
+      color: #15803d;
+      background: rgba(255, 255, 255, 0.97);
+      border: 3px solid #22c55e;
+      padding: 22px 44px;
+      border-radius: 30px;
+      font-size: 56px;
       font-weight: 900;
-      box-shadow: 0 20px 50px rgba(22, 163, 74, 0.28);
-      transform: scale(0.65);
+      box-shadow: 0 24px 60px rgba(21, 128, 61, 0.34);
+      transform: scale(0.55);
+    }
+
+    .celebration-sub {
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      border: 2px solid var(--gold);
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(79, 30, 42, 0.25);
     }
 
     .celebration-banner.show .celebration-text {
-      animation: bannerPop 0.55s cubic-bezier(0.2, 1.45, 0.35, 1) forwards;
+      animation: bannerPop 0.65s cubic-bezier(0.2, 1.45, 0.35, 1) forwards, bannerGlow 1.1s ease-in-out 0.55s infinite alternate;
     }
 
     @keyframes bannerPop {
-      0% { transform: scale(0.5) rotate(-6deg); }
-      70% { transform: scale(1.1) rotate(2deg); }
-      100% { transform: scale(1) rotate(0deg); }
+      0% { transform: scale(0.45) rotate(-7deg); }
+      65% { transform: scale(1.16) rotate(3deg); }
+      100% { transform: scale(1.04) rotate(0deg); }
     }
 
+    @keyframes bannerGlow {
+      from { box-shadow: 0 20px 48px rgba(21, 128, 61, 0.28); }
+      to { box-shadow: 0 26px 68px rgba(34, 197, 94, 0.52); }
+    }
+
+    /* ورق وإيموجي الاحتفال */
     .confetti-layer {
       position: fixed;
       inset: 0;
       pointer-events: none;
       overflow: hidden;
-      z-index: 45;
+      z-index: 50;
     }
 
     .confetti-piece {
       position: absolute;
-      top: -20px;
-      width: 10px;
-      height: 16px;
+      top: -36px;
+      width: 11px;
+      height: 18px;
       border-radius: 3px;
-      opacity: 0.95;
-      animation: confettiFall var(--dur, 2.4s) linear var(--delay, 0s) forwards;
+      opacity: 0.96;
+      will-change: transform, opacity;
+      animation: confettiFall var(--dur, 3.8s) linear var(--delay, 0s) forwards;
+    }
+
+    .confetti-emoji {
+      position: absolute;
+      top: -44px;
+      font-size: var(--size, 28px);
+      line-height: 1;
+      opacity: 0.98;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.14));
+      animation: confettiFall var(--dur, 4.2s) ease-in var(--delay, 0s) forwards;
     }
 
     @keyframes confettiFall {
-      0% { transform: translate3d(0, -20px, 0) rotate(0deg); opacity: 1; }
-      100% { transform: translate3d(var(--drift, 40px), 105vh, 0) rotate(720deg); opacity: 0; }
+      0% { transform: translate3d(0, -36px, 0) rotate(0deg); opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translate3d(var(--drift, 50px), 108vh, 0) rotate(760deg); opacity: 0; }
     }
   </style>
 </head>
@@ -339,7 +384,8 @@
   <div class="confetti-layer" id="confettiLayer"></div>
 
   <div class="celebration-banner" id="celebrationBanner" aria-live="polite">
-    <div class="celebration-text" id="celebrationText">مبروك!</div>
+    <div class="celebration-text" id="celebrationText">مبروك!!</div>
+    <div class="celebration-sub">🎉 جاهز لصرف جائزتك من الكاشير ✨</div>
   </div>
 
   <!-- خاتمة دائرية مستوحاة من الصورة -->
@@ -409,6 +455,7 @@
     let prevStamps = 0;
     let channel = null;
     let celebrationTimer = null;
+    let confettiCleanupTimer = null;
 
     const cleanPhone = (v) => (v || "").replace(/[^0-9]/g, "");
 
@@ -417,7 +464,7 @@
       msgEl.className = ok ? "msg ok" : "msg";
     }
 
-    function triggerHaptic(pattern = [45]) {
+    function triggerHaptic(pattern = [50]) {
       try {
         if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
           navigator.vibrate(pattern);
@@ -431,7 +478,7 @@
       void cardBox.offsetWidth;
       cardBox.classList.add("shake");
       if (isFinal) document.body.classList.add("screen-shake");
-      setTimeout(() => document.body.classList.remove("screen-shake"), 400);
+      setTimeout(() => document.body.classList.remove("screen-shake"), 460);
     }
 
     function pressStampOnDot(dotEl, isFinal = false) {
@@ -440,7 +487,7 @@
       const targetX = rect.left + rect.width / 2;
       const targetY = rect.top + rect.height / 2;
       const startX = window.innerWidth / 2 + (targetX - window.innerWidth / 2) * 0.35;
-      const startY = -120;
+      const startY = -130;
 
       stamperOverlay.style.setProperty("--start-x", `${startX}px`);
       stamperOverlay.style.setProperty("--start-y", `${startY}px`);
@@ -451,39 +498,63 @@
       void stamperOverlay.offsetWidth;
       stamperOverlay.classList.add("active");
 
+      // كبسة فورية متزامنة مع وصول الختم للرقم بدون تأخير
       setTimeout(() => {
+        dotEl.classList.add("filled");
+        dotEl.classList.remove("ink-hit");
+        void dotEl.offsetWidth;
         dotEl.classList.add("ink-hit");
         triggerImpactShake(isFinal);
-        triggerHaptic(isFinal ? [90, 50, 130] : [45]);
-      }, 460);
+        triggerHaptic(isFinal ? [110, 60, 140, 60, 120] : [55]);
+      }, 360);
     }
 
-    function triggerFifthStampCelebration(label = "مبروك!") {
-      celebrationText.textContent = label;
-      celebrationBanner.classList.add("show");
+    function spawnConfettiWave(count = 44, emojiCount = 22, delayOffset = 0) {
+      const colors = ["#16a34a", "#c99b52", "#6d2e3d", "#22c55e", "#f59e0b", "#38bdf8", "#ec4899"];
+      const emojis = ["🎉", "🎊", "✨", "🌟", "🥳", "🍬"];
 
-      clearTimeout(celebrationTimer);
-      celebrationTimer = setTimeout(() => {
-        celebrationBanner.classList.remove("show");
-      }, 3000);
-
-      const colors = ["#16a34a", "#c99b52", "#6d2e3d", "#22c55e", "#f59e0b", "#38bdf8"];
-      confettiLayer.innerHTML = "";
-
-      for (let i = 0; i < 46; i++) {
+      for (let i = 0; i < count; i++) {
         const piece = document.createElement("span");
         piece.className = "confetti-piece";
         piece.style.left = `${Math.random() * 100}%`;
         piece.style.background = colors[i % colors.length];
-        piece.style.setProperty("--dur", `${1.8 + Math.random() * 1.4}s`);
-        piece.style.setProperty("--delay", `${Math.random() * 0.45}s`);
-        piece.style.setProperty("--drift", `${(Math.random() - 0.5) * 180}px`);
+        piece.style.setProperty("--dur", `${2.8 + Math.random() * 1.9}s`);
+        piece.style.setProperty("--delay", `${delayOffset + Math.random() * 0.7}s`);
+        piece.style.setProperty("--drift", `${(Math.random() - 0.5) * 220}px`);
         confettiLayer.appendChild(piece);
       }
 
-      setTimeout(() => {
+      for (let i = 0; i < emojiCount; i++) {
+        const em = document.createElement("span");
+        em.className = "confetti-emoji";
+        em.textContent = emojis[i % emojis.length];
+        em.style.left = `${Math.random() * 100}%`;
+        em.style.setProperty("--size", `${24 + Math.random() * 16}px`);
+        em.style.setProperty("--dur", `${3.2 + Math.random() * 2.1}s`);
+        em.style.setProperty("--delay", `${delayOffset + Math.random() * 0.85}s`);
+        em.style.setProperty("--drift", `${(Math.random() - 0.5) * 240}px`);
+        confettiLayer.appendChild(em);
+      }
+    }
+
+    function triggerFifthStampCelebration(label = "مبروك!!") {
+      celebrationText.textContent = label;
+      celebrationBanner.classList.add("show");
+
+      clearTimeout(celebrationTimer);
+      clearTimeout(confettiCleanupTimer);
+
+      celebrationTimer = setTimeout(() => {
+        celebrationBanner.classList.remove("show");
+      }, 4800);
+
+      confettiLayer.innerHTML = "";
+      spawnConfettiWave(50, 26, 0);
+      spawnConfettiWave(35, 18, 1.35);
+
+      confettiCleanupTimer = setTimeout(() => {
         confettiLayer.innerHTML = "";
-      }, 3600);
+      }, 6200);
     }
 
     function renderStamps(stamps, animateNew = false) {
@@ -495,23 +566,24 @@
       let newestDot = null;
       for (let i = 1; i <= 5; i++) {
         const el = document.createElement("div");
-        const isFilled = i <= n;
+        const isNewStamp = increased && i > prevStamps && i <= n;
+        const isFilled = i <= n && !isNewStamp;
         el.className = isFilled ? "dot filled" : "dot";
         el.textContent = i;
         stampsGrid.appendChild(el);
-        if (increased && isFilled && i > prevStamps) newestDot = el;
+        if (isNewStamp) newestDot = el;
       }
 
       if (increased && newestDot) {
         const isFinal = n === 5;
         pressStampOnDot(newestDot, isFinal);
         if (isFinal) {
-          setTimeout(() => triggerFifthStampCelebration("مبروك!"), 560);
+          setTimeout(() => triggerFifthStampCelebration("مبروك!!"), 420);
         }
       }
 
       prevStamps = n;
-      if (n === 5) setMsg("مبروك! اكتملت الأختام — استلم جائزتك من الكاشير.", true);
+      if (n === 5) setMsg("مبروك!! اكتملت الأختام — استلم جائزتك من الكاشير.", true);
     }
 
     async function subscribeCard(code) {
@@ -539,7 +611,7 @@
             const increased = nextStamps > prevStamps;
             renderStamps(nextStamps, increased);
             if (increased) {
-              setMsg(nextStamps === 5 ? "مبروك! وصل الختم الخامس!" : "تمت إضافة ختم جديد على بطاقتك!", true);
+              setMsg(nextStamps === 5 ? "مبروك!! وصل الختم الخامس!" : "تمت إضافة ختم جديد على بطاقتك!", true);
             } else if (nextStamps === 0 && prevStamps > 0) {
               setMsg("تم صرف الجائزة وتصفير البطاقة. أهلاً بك!", true);
             }
