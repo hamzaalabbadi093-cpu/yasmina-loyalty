@@ -28,6 +28,8 @@
     }
     .msg { text-align:center; background:#f6f2ef; padding:12px; border-radius:14px; font-size:14px; line-height:1.5; }
     .msg.ok { background:#e8f5ee; color:var(--ok); font-weight:700; }
+    .actions { display:flex; justify-content:center; margin-top:12px; }
+    .link-btn { background:transparent; color:var(--muted); padding:6px 10px; font-size:12px; font-weight:600; text-decoration:underline; }
     .hidden { display:none; }
   </style>
 </head>
@@ -50,6 +52,10 @@
 
     <div class="stamps" id="stampsGrid"></div>
     <div class="msg" id="msg">جاري التحقق من الجلسة...</div>
+
+    <div class="actions">
+      <button id="changePhoneBtn" class="link-btn hidden" type="button">تغيير الرقم المحفوظ</button>
+    </div>
   </div>
 
   <script type="module">
@@ -65,6 +71,7 @@
     const phoneBox = document.getElementById("phoneBox");
     const phoneInput = document.getElementById("phoneInput");
     const savePhoneBtn = document.getElementById("savePhoneBtn");
+    const changePhoneBtn = document.getElementById("changePhoneBtn");
     const cardLabel = document.getElementById("cardLabel");
     const countLabel = document.getElementById("countLabel");
     const stampsGrid = document.getElementById("stampsGrid");
@@ -72,6 +79,8 @@
 
     let prevStamps = 0;
     let channel = null;
+
+    const cleanPhone = (v) => (v || "").replace(/[^0-9]/g, "");
 
     function setMsg(text, ok = false) {
       msgEl.textContent = text;
@@ -125,32 +134,47 @@
         .subscribe();
     }
 
-    async function claim(phone = null) {
+    async function claim(phone = null, isAuto = false) {
+      const normalized = phone ? cleanPhone(phone) : null;
+
       if (!sessionToken) {
         setMsg("افتح البطاقة عبر مسح QR من تليفون المحل.");
         const savedCode = localStorage.getItem("yas_card_code");
-        if (savedCode) await subscribeCard(savedCode);
+        if (savedCode) {
+          changePhoneBtn.classList.remove("hidden");
+          await subscribeCard(savedCode);
+        }
         return;
       }
 
       const { data, error } = await supabase.rpc("claim_scan_session", {
         p_session_token: sessionToken,
-        p_phone: phone
+        p_phone: normalized
       });
 
       if (error) {
-setMsg("خطأ: " + error.message);        return;
+        if (isAuto && localStorage.getItem("yas_phone")) {
+          phoneBox.classList.remove("hidden");
+          changePhoneBtn.classList.remove("hidden");
+          setMsg("تعذر الربط التلقائي بالرقم المحفوظ، أدخل رقمك أو غيّره.");
+          return;
+        }
+        setMsg("خطأ: " + error.message);
+        return;
       }
 
       const row = Array.isArray(data) ? data[0] : data;
       if (row?.card_code) {
         localStorage.setItem("yas_card_code", row.card_code);
-        if (row.phone) localStorage.setItem("yas_phone", row.phone);
+        if (row.phone || normalized) {
+          localStorage.setItem("yas_phone", cleanPhone(row.phone || normalized));
+        }
         phoneBox.classList.add("hidden");
+        changePhoneBtn.classList.remove("hidden");
         setMsg(
           row.is_new_customer
             ? "تم ربط بطاقتك! انتظر الكاشير لإضافة الختم."
-            : "أهلاً بعودتك! بطاقتك جاهزة عند الكاشير.",
+            : "أهلاً بعودتك! تم التعرف على بطاقتك تلقائياً.",
           true
         );
         await subscribeCard(row.card_code);
@@ -161,17 +185,29 @@ setMsg("خطأ: " + error.message);        return;
     }
 
     savePhoneBtn.addEventListener("click", async () => {
-      const p = phoneInput.value.trim();
+      const p = cleanPhone(phoneInput.value);
       if (!p) return;
       savePhoneBtn.disabled = true;
-      await claim(p);
+      await claim(p, false);
       savePhoneBtn.disabled = false;
     });
 
+    changePhoneBtn.addEventListener("click", () => {
+      localStorage.removeItem("yas_phone");
+      localStorage.removeItem("yas_card_code");
+      phoneInput.value = "";
+      phoneBox.classList.remove("hidden");
+      changePhoneBtn.classList.add("hidden");
+      setMsg("أدخل رقم الهاتف الجديد لربطه بالبطاقة.");
+    });
+
     renderStamps(0, false);
-    const savedPhone = localStorage.getItem("yas_phone");
-    if (sessionToken && savedPhone) await claim(savedPhone);
-    else await claim(null);
+    const savedPhone = cleanPhone(localStorage.getItem("yas_phone"));
+    if (sessionToken && savedPhone) {
+      await claim(savedPhone, true);
+    } else {
+      await claim(null, false);
+    }
   </script>
 </body>
 </html>
