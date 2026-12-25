@@ -139,8 +139,7 @@
       });
 
       if (error) {
-        setMsg("انتهت صلاحية هذا الـ QR. اطلب من الكاشير مسح رمز جديد.");
-        return;
+setMsg("خطأ: " + error.message);        return;
       }
 
       const row = Array.isArray(data) ? data[0] : data;
