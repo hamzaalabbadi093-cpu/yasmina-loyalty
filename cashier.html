@@ -9,7 +9,7 @@
     .box { width:100%; max-width:420px; background:#27201d; border-radius:24px; padding:24px; text-align:center; }
     h1 { margin:0 0 8px; font-size:22px; }
     .muted { color:#b9aba4; font-size:13px; margin-bottom:16px; }
-    #qrBox { background:#fff; padding:14px; border-radius:18px; display:inline-block; margin:10px auto 14px; }
+    #qrBox { background:#fff; padding:14px; border-radius:18px; display:inline-block; margin:10px auto 14px; min-width:220px; min-height:220px; }
     input { width:100%; padding:13px; border-radius:12px; border:0; font-size:16px; margin-bottom:10px; box-sizing:border-box; }
     button { width:100%; padding:14px; border:0; border-radius:12px; font-size:16px; font-weight:700; cursor:pointer; margin-top:6px; }
     .add { background:#22a06b; color:#fff; }
@@ -19,6 +19,7 @@
     .status { margin-top:12px; font-size:14px; min-height:22px; color:#f3e6e9; }
     .hidden { display:none; }
   </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 </head>
 <body>
   <div class="box">
@@ -27,6 +28,7 @@
 
     <div id="qrView">
       <div id="qrBox"></div>
+      <div class="muted" id="linkPreview" style="word-break:break-all;font-size:11px;"></div>
       <button id="refreshQrBtn" class="secondary" type="button">توليد QR جديد</button>
     </div>
 
@@ -48,7 +50,6 @@
 
   <script type="module">
     import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-    import QRCode from "https://esm.sh/qrcode@1.5.4";
 
     const SUPABASE_URL = "https://httszgngnwzqkqwmnpsj.supabase.co";
     const SUPABASE_KEY = "sb_publishable_ujGXwQmUkeCMeAiqzkPtKQ_m2m7u_4T";
@@ -57,6 +58,7 @@
     const qrView = document.getElementById("qrView");
     const actionView = document.getElementById("actionView");
     const qrBox = document.getElementById("qrBox");
+    const linkPreview = document.getElementById("linkPreview");
     const subText = document.getElementById("subText");
     const cCode = document.getElementById("cCode");
     const cPhone = document.getElementById("cPhone");
@@ -71,6 +73,14 @@
       pinInput.value = localStorage.getItem("yas_cashier_pin");
     }
 
+    function drawQr(text) {
+      const qr = qrcode(0, "M");
+      qr.addData(text);
+      qr.make();
+      qrBox.innerHTML = qr.createImgTag(6, 0);
+      linkPreview.textContent = text;
+    }
+
     async function createSession() {
       statusEl.textContent = "جاري إنشاء رمز QR...";
       qrView.classList.remove("hidden");
@@ -82,15 +92,12 @@
       const token = crypto.randomUUID().replace(/-/g, "").slice(0, 12);
       const { error } = await supabase.from("scan_sessions").insert({ session_token: token });
       if (error) {
-        statusEl.textContent = "تعذر إنشاء الجلسة (تحقق من صلاحيات الإدراج في scan_sessions).";
+        statusEl.textContent = "تعذر إنشاء الجلسة: " + error.message;
         return;
       }
 
-      const customerUrl = `${location.origin}/index.html?s=${encodeURIComponent(token)}`;
-      const canvas = document.createElement("canvas");
-      await QRCode.toCanvas(canvas, customerUrl, { width: 220 });
-      qrBox.innerHTML = "";
-      qrBox.appendChild(canvas);
+      const customerUrl = `${location.origin}/?s=${encodeURIComponent(token)}`;
+      drawQr(customerUrl);
       statusEl.textContent = "بانتظار مسح الزبون...";
 
       sessionChannel = supabase
