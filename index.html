@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5efe6" />
+  <title>حلويات الياسمينة • Al-Yasmina Sweets</title>
+  <style>
+    :root {
+      --bg: #f6f1ea;
+      --card: #fffdf9;
+      --accent: #c88a2b;
+      --accent-soft: #fdf3e3;
+      --jasmine: #5f7d68;
+      --text: #2c241e;
+      --muted: #75685d;
+      --border: #eadfce;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(95, 125, 104, 0.12), transparent 42%),
+        radial-gradient(circle at 90% 85%, rgba(200, 138, 43, 0.14), transparent 45%),
+        var(--bg);
+    }
+    .wrap { width: 100%; max-width: 410px; display: grid; gap: 14px; }
+    .card {
+      position: relative;
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: 0 14px 32px rgba(68, 49, 28, 0.08);
+    }
+    .deco {
+      position: absolute;
+      left: -18px;
+      top: -18px;
+      width: 110px;
+      height: 110px;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+    .top {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .shop { font-size: 1.15rem; font-weight: 800; line-height: 1.35; }
+    .shop-en { display: block; font-size: 0.82rem; font-weight: 600; color: var(--jasmine); margin-top: 2px; }
+    .tag {
+      flex-shrink: 0;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #9a6312;
+      border: 1px solid rgba(200, 138, 43, 0.25);
+    }
+    .dots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 18px 0 14px; }
+    .dot {
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 2px dashed #d6c7b2;
+      background: #faf6f0;
+      font-weight: 700;
+      color: var(--muted);
+      transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease;
+    }
+    .dot.done {
+      border-style: solid;
+      border-color: var(--accent);
+      background: linear-gradient(145deg, #e0a33e, var(--accent));
+      color: #fff;
+      transform: scale(1.04);
+      box-shadow: 0 6px 14px rgba(200, 138, 43, 0.28);
+    }
+    .status { text-align: center; font-size: 0.94rem; color: var(--muted); min-height: 24px; }
+    .reward { color: var(--jasmine); font-weight: 800; }
+    .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    button {
+      border: 0;
+      border-radius: 15px;
+      padding: 13px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    .add {
+      background: linear-gradient(145deg, #d89b37, var(--accent));
+      color: #fff;
+      grid-column: span 2;
+      font-size: 1rem;
+      box-shadow: 0 10px 20px rgba(200, 138, 43, 0.22);
+    }
+    .reset {
+      background: #fffdf9;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .install {
+      background: #eef4ef;
+      color: #36523e;
+      border: 1px solid rgba(95, 125, 104, 0.28);
+    }
+    .guide {
+      display: none;
+      background: #fffdf9;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 0.88rem;
+      line-height: 1.7;
+      color: var(--text);
+    }
+    .guide.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <svg class="deco" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+        <circle cx="65" cy="55" r="24" fill="#5f7d68" />
+        <circle cx="42" cy="72" r="18" fill="#c88a2b" />
+        <circle cx="82" cy="78" r="14" fill="#5f7d68" />
+      </svg>
+
+      <div class="top">
+        <div class="shop">
+          حلويات الياسمينة
+          <span class="shop-en">Al-Yasmina Sweets</span>
+        </div>
+        <div class="tag" id="counter">0 / 5</div>
+      </div>
+
+      <div class="dots" id="dots"></div>
+      <div class="status" id="status"></div>
+    </div>
+
+    <div class="controls">
+      <button class="add" onclick="addStamp()">+ إضافة ختم (محاكاة مسح الكود)</button>
+      <button class="reset" onclick="resetStamps()">تصفير / استلام مكافأة</button>
+      <button class="install" onclick="handleInstall()">إضافة للشاشة الرئيسية</button>
+    </div>
+
+    <div class="guide" id="installGuide"></div>
+  </div>
+
+  <script>
+    const MAX = 5;
+    let deferredPrompt = null;
+    let state = JSON.parse(localStorage.getItem("loyalty_yasmina_v1") || "null") || {
+      stamps: 0
+    };
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    function save() {
+      localStorage.setItem("loyalty_yasmina_v1", JSON.stringify(state));
+      render();
+    }
+
+    function addStamp() {
+      if (state.stamps < MAX) state.stamps++;
+      save();
+    }
+
+    function resetStamps() {
+      state.stamps = 0;
+      save();
+    }
+
+    async function handleInstall() {
+      const guide = document.getElementById("installGuide");
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        return;
+      }
+
+      const isIOS = /iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase());
+      if (isIOS) {
+        guide.innerHTML = "<strong>على الآيفون (Safari):</strong><br>1. اضغط زر المشاركة بالأسفل.<br>2. اختر <strong>إضافة إلى الشاشة الرئيسية</strong>.<br>3. اضغط <strong>إضافة</strong>.";
+      } else {
+        guide.innerHTML = "<strong>على أندرويد (Chrome):</strong><br>1. اضغط الثلاث نقاط بالأعلى.<br>2. اختر <strong>إضافة إلى الشاشة الرئيسية</strong>.<br>3. أكّد الإضافة.";
+      }
+      guide.classList.toggle("show");
+    }
+
+    function render() {
+      document.getElementById("counter").textContent = `${state.stamps} / ${MAX}`;
+      const dots = document.getElementById("dots");
+      dots.innerHTML = "";
+      for (let i = 1; i <= MAX; i++) {
+        const el = document.createElement("div");
+        el.className = "dot" + (i <= state.stamps ? " done" : "");
+        el.textContent = i <= state.stamps ? "✓" : i;
+        dots.appendChild(el);
+      }
+      const status = document.getElementById("status");
+      if (state.stamps >= MAX) {
+        status.innerHTML = '<span class="reward">مبروك! المكافأة جاهزة — كبّس تصفير بعد الاستلام</span>';
+      } else {
+        status.textContent = `باقي ${MAX - state.stamps} زيارة وتفتح المكافأة`;
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
