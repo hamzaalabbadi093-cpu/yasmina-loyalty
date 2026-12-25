@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كاشير الياسمينة</title>
+  <style>
+    body { margin:0; font-family:system-ui,sans-serif; background:#191412; color:#fff; min-height:100vh; display:flex; justify-content:center; align-items:center; padding:18px; }
+    .box { width:100%; max-width:420px; background:#27201d; border-radius:24px; padding:24px; text-align:center; }
+    h1 { margin:0 0 8px; font-size:22px; }
+    .muted { color:#b9aba4; font-size:13px; margin-bottom:16px; }
+    #qrBox { background:#fff; padding:14px; border-radius:18px; display:inline-block; margin:10px auto 14px; }
+    input { width:100%; padding:13px; border-radius:12px; border:0; font-size:16px; margin-bottom:10px; box-sizing:border-box; }
+    button { width:100%; padding:14px; border:0; border-radius:12px; font-size:16px; font-weight:700; cursor:pointer; margin-top:6px; }
+    .add { background:#22a06b; color:#fff; }
+    .redeem { background:#d97706; color:#fff; }
+    .secondary { background:#443934; color:#fff; }
+    .cardInfo { background:#352b27; border-radius:16px; padding:16px; margin-bottom:12px; }
+    .status { margin-top:12px; font-size:14px; min-height:22px; color:#f3e6e9; }
+    .hidden { display:none; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>كاشير الياسمينة</h1>
+    <div class="muted" id="subText">اطلب من الزبون مسح الرمز</div>
+
+    <div id="qrView">
+      <div id="qrBox"></div>
+      <button id="refreshQrBtn" class="secondary" type="button">توليد QR جديد</button>
+    </div>
+
+    <div id="actionView" class="hidden">
+      <div class="cardInfo">
+        <div id="cCode" style="font-size:20px;font-weight:800;">—</div>
+        <div id="cPhone" class="muted" style="margin:4px 0;">—</div>
+        <div id="cStamps" style="font-size:16px;color:#6ee7b7;">0 / 5 أختام</div>
+      </div>
+
+      <input id="pinInput" type="password" inputmode="numeric" placeholder="أدخل رمز الكاشير (PIN)" />
+      <button id="addBtn" class="add" type="button">+1 ختم</button>
+      <button id="redeemBtn" class="redeem" type="button">صرف الجائزة (0)</button>
+      <button id="nextCustomerBtn" class="secondary" type="button">زبون جديد (QR جديد)</button>
+    </div>
+
+    <div class="status" id="status"></div>
+  </div>
+
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+    import QRCode from "https://esm.sh/qrcode@1.5.4";
+
+    const SUPABASE_URL = "https://httszgngnwzqkqwmnpsj.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_ujGXwQmUkeCMeAiqzkPtKQ_m2m7u_4T";
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const qrView = document.getElementById("qrView");
+    const actionView = document.getElementById("actionView");
+    const qrBox = document.getElementById("qrBox");
+    const subText = document.getElementById("subText");
+    const cCode = document.getElementById("cCode");
+    const cPhone = document.getElementById("cPhone");
+    const cStamps = document.getElementById("cStamps");
+    const pinInput = document.getElementById("pinInput");
+    const statusEl = document.getElementById("status");
+
+    let activeCardCode = null;
+    let sessionChannel = null;
+
+    if (localStorage.getItem("yas_cashier_pin")) {
+      pinInput.value = localStorage.getItem("yas_cashier_pin");
+    }
+
+    async function createSession() {
+      statusEl.textContent = "جاري إنشاء رمز QR...";
+      qrView.classList.remove("hidden");
+      actionView.classList.add("hidden");
+      subText.textContent = "اطلب من الزبون مسح الرمز";
+
+      if (sessionChannel) await supabase.removeChannel(sessionChannel);
+
+      const token = crypto.randomUUID().replace(/-/g, "").slice(0, 12);
+      const { error } = await supabase.from("scan_sessions").insert({ session_token: token });
+      if (error) {
+        statusEl.textContent = "تعذر إنشاء الجلسة (تحقق من صلاحيات الإدراج في scan_sessions).";
+        return;
+      }
+
+      const customerUrl = `${location.origin}/index.html?s=${encodeURIComponent(token)}`;
+      const canvas = document.createElement("canvas");
+      await QRCode.toCanvas(canvas, customerUrl, { width: 220 });
+      qrBox.innerHTML = "";
+      qrBox.appendChild(canvas);
+      statusEl.textContent = "بانتظار مسح الزبون...";
+
+      sessionChannel = supabase
+        .channel(`session-${token}`)
+        .on(
+          "postgres_changes",
+          { event: "UPDATE", schema: "public", table: "scan_sessions", filter: `session_token=eq.${token}` },
+          async (payload) => {
+            const row = payload.new;
+            if (row.status === "linked" && row.card_code) {
+              activeCardCode = row.card_code;
+              cCode.textContent = row.card_code;
+              cPhone.textContent = row.phone ? `هاتف: ${row.phone}` : "";
+
+              const { data: card } = await supabase.from("cards").select("stamps").eq("card_code", row.card_code).maybeSingle();
+              cStamps.textContent = `${card?.stamps ?? 0} / 5 أختام`;
+
+              qrView.classList.add("hidden");
+              actionView.classList.remove("hidden");
+              subText.textContent = "تم ربط الزبون — أدخل PIN وأضف الختم";
+              statusEl.textContent = "";
+            }
+          }
+        )
+        .subscribe();
+    }
+
+    async function doAction(action) {
+      const pin = pinInput.value.trim();
+      if (!pin || !activeCardCode) {
+        statusEl.textContent = "أدخل رمز PIN.";
+        return;
+      }
+      localStorage.setItem("yas_cashier_pin", pin);
+
+      const { data, error } = await supabase.rpc("cashier_stamp_action", {
+        p_card_code: activeCardCode,
+        p_pin: pin,
+        p_action: action,
+        p_phone: null
+      });
+
+      if (error) {
+        statusEl.textContent = error.message.includes("INVALID_PIN") ? "رمز PIN غلط." : "فشل تنفيذ العملية.";
+        return;
+      }
+
+      const row = Array.isArray(data) ? data[0] : data;
+      const nextStamps = row?.stamps ?? 0;
+      cStamps.textContent = `${nextStamps} / 5 أختام`;
+      statusEl.textContent = action === "add" ? `تمت إضافة ختم (${nextStamps}/5).` : "تم صرف الجائزة وتصفير البطاقة.";
+    }
+
+    document.getElementById("refreshQrBtn").addEventListener("click", createSession);
+    document.getElementById("nextCustomerBtn").addEventListener("click", createSession);
+    document.getElementById("addBtn").addEventListener("click", () => doAction("add"));
+    document.getElementById("redeemBtn").addEventListener("click", () => doAction("redeem"));
+
+    createSession();
+  </script>
+</body>
+</html>
