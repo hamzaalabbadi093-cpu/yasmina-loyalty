@@ -5,36 +5,302 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>كرت ولاء الياسمينة</title>
   <style>
-    :root { --bg:#faf6f2; --card:#fff; --ink:#2b1d16; --muted:#6f5d53; --accent:#7a3e48; --border:#e7ddd6; --ok:#1f6f43; }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--ink); min-height:100vh; display:flex; justify-content:center; align-items:center; padding:18px; }
-    .card { width:100%; max-width:420px; background:var(--card); border:1px solid var(--border); border-radius:24px; padding:24px; box-shadow:0 12px 32px rgba(43,29,22,.08); }
-    h1 { margin:0; text-align:center; color:var(--accent); font-size:24px; }
-    .sub { text-align:center; color:var(--muted); font-size:13px; margin:4px 0 18px; }
-    .row { display:flex; gap:8px; }
-    input { flex:1; padding:13px 14px; border-radius:14px; border:1px solid var(--border); font-size:16px; outline:none; }
-    input:focus { border-color:var(--accent); }
-    button { border:0; border-radius:14px; padding:13px 18px; background:var(--accent); color:#fff; font-weight:700; font-size:15px; cursor:pointer; }
-    button:disabled { opacity:.55; }
-    .meta { display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin-top:16px; }
-    .stamps { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin:18px 0; }
-    .dot { aspect-ratio:1; border-radius:50%; border:2px dashed #cbb8ae; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:17px; color:var(--muted); background:#fcfaf8; transition:transform .25s ease; }
-    .dot.filled { border-style:solid; border-color:var(--accent); background:var(--accent); color:#fff; }
-    .dot.pop { animation:stampPop .55s cubic-bezier(.22,1.4,.36,1); }
-    @keyframes stampPop {
-      0% { transform:scale(2.1) rotate(-18deg); opacity:.2; }
-      70% { transform:scale(.92) rotate(4deg); opacity:1; }
-      100% { transform:scale(1) rotate(0deg); opacity:1; }
+    :root {
+      --bg: #f6efe9;
+      --bg-grad: radial-gradient(circle at top, #fffaf5 0%, #f3e8df 55%, #ead9cd 100%);
+      --card: #fffdfb;
+      --ink: #2b1a16;
+      --muted: #725b52;
+      --accent: #6d2e3d;
+      --accent-dark: #4f1e2a;
+      --gold: #c99b52;
+      --gold-soft: #f6ebd6;
+      --border: #e5d4c7;
+      --ok: #15803d;
+      --ok-bg: #e7f7ed;
     }
-    .msg { text-align:center; background:#f6f2ef; padding:12px; border-radius:14px; font-size:14px; line-height:1.5; }
-    .msg.ok { background:#e8f5ee; color:var(--ok); font-weight:700; }
-    .actions { display:flex; justify-content:center; margin-top:12px; }
-    .link-btn { background:transparent; color:var(--muted); padding:6px 10px; font-size:12px; font-weight:600; text-decoration:underline; }
-    .hidden { display:none; }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg-grad);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+      overflow-x: hidden;
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 26px 22px;
+      box-shadow: 0 20px 48px rgba(79, 30, 42, 0.12);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--accent), var(--gold), var(--accent));
+    }
+
+    .card.shake {
+      animation: cardShake 0.36s ease;
+    }
+
+    @keyframes cardShake {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-4px, 3px); }
+      55% { transform: translate(4px, -2px); }
+      80% { transform: translate(-2px, 1px); }
+    }
+
+    h1 {
+      margin: 4px 0 0;
+      text-align: center;
+      color: var(--accent);
+      font-size: 26px;
+      letter-spacing: -0.3px;
+    }
+
+    .sub {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin: 4px 0 20px;
+    }
+
+    .row { display: flex; gap: 8px; }
+
+    input {
+      flex: 1;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201, 155, 82, 0.18);
+    }
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 16px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(201, 155, 82, 0.35);
+    }
+
+    .meta strong { color: var(--accent-dark); }
+
+    .stamps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .dot {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      border: 2px dashed #cbb2a3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--muted);
+      background: #fcf8f5;
+      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .dot.filled {
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle at 30% 25%, #9c475b, var(--accent-dark));
+      color: #fff3dc;
+      box-shadow: 0 6px 14px rgba(79, 30, 42, 0.24);
+    }
+
+    .dot.filled::after {
+      content: "✓";
+      position: absolute;
+      bottom: -4px;
+      left: -4px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--ok);
+      color: #fff;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.35);
+    }
+
+    .dot.slam {
+      animation: stampSlam 0.62s cubic-bezier(0.2, 1.35, 0.35, 1) both;
+    }
+
+    .dot.slam-final {
+      animation: stampSlamFinal 0.78s cubic-bezier(0.2, 1.45, 0.32, 1) both;
+    }
+
+    @keyframes stampSlam {
+      0% { transform: translateY(-95px) scale(2.2) rotate(-24deg); opacity: 0; }
+      62% { transform: translateY(4px) scale(0.86) rotate(5deg); opacity: 1; }
+      82% { transform: translateY(-5px) scale(1.08) rotate(-2deg); }
+      100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes stampSlamFinal {
+      0% { transform: translateY(-115px) scale(2.6) rotate(-32deg); opacity: 0; }
+      58% { transform: translateY(6px) scale(0.82) rotate(8deg); opacity: 1; }
+      78% { transform: translateY(-8px) scale(1.18) rotate(-4deg); }
+      100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .msg {
+      text-align: center;
+      background: #f7f1ec;
+      border: 1px solid var(--border);
+      padding: 13px 14px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .msg.ok {
+      background: var(--ok-bg);
+      border-color: rgba(21, 128, 61, 0.25);
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .link-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .hidden { display: none; }
+
+    .celebration-banner {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .celebration-banner.show { opacity: 1; }
+
+    .celebration-text {
+      color: #16a34a;
+      background: rgba(255, 255, 255, 0.95);
+      border: 2px solid #22c55e;
+      padding: 18px 34px;
+      border-radius: 26px;
+      font-size: 42px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      box-shadow: 0 20px 50px rgba(22, 163, 74, 0.28);
+      transform: scale(0.65);
+    }
+
+    .celebration-banner.show .celebration-text {
+      animation: bannerPop 0.55s cubic-bezier(0.2, 1.45, 0.35, 1) forwards;
+    }
+
+    @keyframes bannerPop {
+      0% { transform: scale(0.5) rotate(-6deg); }
+      70% { transform: scale(1.1) rotate(2deg); }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 45;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -20px;
+      width: 10px;
+      height: 16px;
+      border-radius: 3px;
+      opacity: 0.95;
+      animation: confettiFall var(--dur, 2.4s) linear var(--delay, 0s) forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translate3d(0, -20px, 0) rotate(0deg); opacity: 1; }
+      100% { transform: translate3d(var(--drift, 40px), 105vh, 0) rotate(720deg); opacity: 0; }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
+  <div class="confetti-layer" id="confettiLayer"></div>
+
+  <div class="celebration-banner" id="celebrationBanner" aria-live="polite">
+    <div class="celebration-text" id="celebrationText">مبروك!</div>
+  </div>
+
+  <div class="card" id="cardBox">
     <h1>حلويات الياسمينة</h1>
     <div class="sub">Al-Yasmina Sweets • كرت الولاء</div>
 
@@ -47,7 +313,7 @@
 
     <div class="meta">
       <span id="cardLabel">البطاقة: —</span>
-      <span id="countLabel">0 / 5 أختام</span>
+      <strong id="countLabel">0 / 5 أختام</strong>
     </div>
 
     <div class="stamps" id="stampsGrid"></div>
@@ -68,6 +334,7 @@
     const params = new URLSearchParams(location.search);
     const sessionToken = (params.get("s") || "").trim();
 
+    const cardBox = document.getElementById("cardBox");
     const phoneBox = document.getElementById("phoneBox");
     const phoneInput = document.getElementById("phoneInput");
     const savePhoneBtn = document.getElementById("savePhoneBtn");
@@ -76,9 +343,13 @@
     const countLabel = document.getElementById("countLabel");
     const stampsGrid = document.getElementById("stampsGrid");
     const msgEl = document.getElementById("msg");
+    const confettiLayer = document.getElementById("confettiLayer");
+    const celebrationBanner = document.getElementById("celebrationBanner");
+    const celebrationText = document.getElementById("celebrationText");
 
     let prevStamps = 0;
     let channel = null;
+    let celebrationTimer = null;
 
     const cleanPhone = (v) => (v || "").replace(/[^0-9]/g, "");
 
@@ -87,18 +358,75 @@
       msgEl.className = ok ? "msg ok" : "msg";
     }
 
+    function triggerHaptic(pattern = [35]) {
+      try {
+        if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+          navigator.vibrate(pattern);
+        }
+      } catch (_) {}
+    }
+
+    function triggerCardShake() {
+      cardBox.classList.remove("shake");
+      void cardBox.offsetWidth;
+      cardBox.classList.add("shake");
+    }
+
+    function triggerFifthStampCelebration(label = "مبروك!") {
+      celebrationText.textContent = label;
+      celebrationBanner.classList.add("show");
+
+      clearTimeout(celebrationTimer);
+      celebrationTimer = setTimeout(() => {
+        celebrationBanner.classList.remove("show");
+      }, 3000);
+
+      const colors = ["#16a34a", "#c99b52", "#6d2e3d", "#22c55e", "#f59e0b", "#38bdf8"];
+      confettiLayer.innerHTML = "";
+
+      for (let i = 0; i < 42; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.background = colors[i % colors.length];
+        piece.style.setProperty("--dur", `${1.8 + Math.random() * 1.4}s`);
+        piece.style.setProperty("--delay", `${Math.random() * 0.45}s`);
+        piece.style.setProperty("--drift", `${(Math.random() - 0.5) * 180}px`);
+        confettiLayer.appendChild(piece);
+      }
+
+      setTimeout(() => {
+        confettiLayer.innerHTML = "";
+      }, 3600);
+    }
+
     function renderStamps(stamps, animateNew = false) {
       const n = Math.max(0, Math.min(5, Number(stamps) || 0));
+      const increased = animateNew && n > prevStamps;
       countLabel.textContent = `${n} / 5 أختام`;
       stampsGrid.innerHTML = "";
+
       for (let i = 1; i <= 5; i++) {
         const el = document.createElement("div");
         const isFilled = i <= n;
         el.className = isFilled ? "dot filled" : "dot";
-        if (animateNew && isFilled && i > prevStamps) el.classList.add("pop");
+        if (increased && isFilled && i > prevStamps) {
+          el.classList.add(n === 5 && i === 5 ? "slam-final" : "slam");
+        }
         el.textContent = i;
         stampsGrid.appendChild(el);
       }
+
+      if (increased) {
+        triggerCardShake();
+        if (n === 5) {
+          triggerHaptic([80, 50, 120]);
+          setTimeout(() => triggerFifthStampCelebration("مبروك!"), 380);
+        } else {
+          triggerHaptic([35]);
+        }
+      }
+
       prevStamps = n;
       if (n === 5) setMsg("مبروك! اكتملت الأختام — استلم جائزتك من الكاشير.", true);
     }
@@ -113,7 +441,10 @@
         .eq("card_code", code)
         .maybeSingle();
 
-      if (data) renderStamps(data.stamps, false);
+      if (data) {
+        prevStamps = Number(data.stamps) || 0;
+        renderStamps(data.stamps, false);
+      }
 
       channel = supabase
         .channel(`card-${code}`)
@@ -121,7 +452,7 @@
           "postgres_changes",
           { event: "*", schema: "public", table: "cards", filter: `card_code=eq.${code}` },
           (payload) => {
-            const nextStamps = payload.new?.stamps ?? 0;
+            const nextStamps = Number(payload.new?.stamps ?? 0);
             const increased = nextStamps > prevStamps;
             renderStamps(nextStamps, increased);
             if (increased) {
