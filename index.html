@@ -6,16 +6,16 @@
   <title>كرت ولاء الياسمينة</title>
   <style>
     :root {
-      --bg: #fdf7f4;
-      --bg-grad: radial-gradient(circle at top, #fffdfb 0%, #f9ece8 52%, #f3e0dc 100%);
-      --card-grad: linear-gradient(165deg, #ffffff 0%, #fff7f4 55%, #faece7 100%);
-      --ink: #2d1b20;
-      --muted: #7a5c64;
-      --accent: #7a2e42;
-      --accent-dark: #581e2e;
-      --gold: #d4a45a;
-      --gold-soft: #fdf3e2;
-      --border: #ecd7d2;
+      --bg: #fdf3f6;
+      --bg-grad: radial-gradient(circle at top, #fff9fb 0%, #fae7ee 52%, #f4d6e2 100%);
+      --card-grad: linear-gradient(165deg, #ffffff 0%, #fff6f9 55%, #fbe5ee 100%);
+      --ink: #331823;
+      --muted: #7d5262;
+      --accent: #9e2a53;
+      --accent-dark: #6e1837;
+      --gold: #e09f68;
+      --gold-soft: #fff0e3;
+      --border: #efc9d8;
       --ok: #15803d;
       --ok-bg: #e8f8ee;
     }
@@ -66,13 +66,13 @@
       flex-direction: column;
       justify-content: space-between;
       background:
-        radial-gradient(circle at 88% 10%, rgba(212, 164, 90, 0.22), transparent 44%),
-        radial-gradient(circle at 12% 90%, rgba(122, 46, 66, 0.11), transparent 48%),
+        radial-gradient(circle at 88% 10%, rgba(224, 159, 104, 0.24), transparent 44%),
+        radial-gradient(circle at 12% 90%, rgba(158, 42, 83, 0.12), transparent 48%),
         var(--card-grad);
       border: 1.5px solid var(--border);
       border-radius: 30px;
       padding: 30px 22px 26px;
-      box-shadow: 0 22px 50px rgba(122, 46, 66, 0.12);
+      box-shadow: 0 22px 50px rgba(158, 42, 83, 0.13);
       overflow: hidden;
     }
 
@@ -81,7 +81,7 @@
       position: absolute;
       inset: 0 0 auto 0;
       height: 7px;
-      background: linear-gradient(90deg, var(--accent), var(--gold), #e5989b, var(--gold), var(--accent));
+      background: linear-gradient(90deg, var(--accent), var(--gold), #e86f99, var(--gold), var(--accent));
     }
 
     .card.shake {
@@ -113,7 +113,7 @@
       font-size: 26px;
       font-weight: 900;
       letter-spacing: 0.4px;
-      background: linear-gradient(90deg, var(--accent) 0%, var(--gold) 50%, #b84a62 100%);
+      background: linear-gradient(90deg, var(--accent) 0%, var(--gold) 52%, #c93b6b 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -141,7 +141,7 @@
 
     input:focus {
       border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(212, 164, 90, 0.22);
+      box-shadow: 0 0 0 3px rgba(224, 159, 104, 0.25);
     }
 
     button {
@@ -169,7 +169,7 @@
       padding: 14px 16px;
       border-radius: 18px;
       background: var(--gold-soft);
-      border: 1px solid rgba(212, 164, 90, 0.45);
+      border: 1px solid rgba(224, 159, 104, 0.55);
     }
 
     .meta strong {
@@ -196,22 +196,22 @@
       width: 78px;
       height: 78px;
       border-radius: 50%;
-      border: 2.5px dashed #d8b8b0;
+      border: 2.5px dashed #e3b2c4;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
       font-size: 22px;
       color: var(--muted);
-      background: #fffaf8;
+      background: #fff8fa;
       transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.18s ease;
     }
 
     .dot.filled {
       border: 2.5px solid var(--gold);
-      background: radial-gradient(circle at 30% 25%, #a84862, var(--accent-dark));
-      color: #fff6e8;
-      box-shadow: 0 8px 18px rgba(122, 46, 66, 0.22);
+      background: radial-gradient(circle at 30% 25%, #c93b6b, var(--accent-dark));
+      color: #fff6ec;
+      box-shadow: 0 8px 18px rgba(158, 42, 83, 0.24);
     }
 
     .dot.filled::after {
@@ -247,7 +247,7 @@
       position: absolute;
       inset: -8px;
       border-radius: 50%;
-      border: 3px solid rgba(184, 74, 98, 0.72);
+      border: 3px solid rgba(201, 59, 107, 0.72);
       animation: inkRing 0.65s ease-out forwards;
       pointer-events: none;
     }
@@ -268,7 +268,7 @@
       opacity: 0;
       will-change: transform, opacity;
       transform: translate3d(var(--start-x, 50vw), var(--start-y, -140px), 0) translate(-50%, -50%) scale(2.3) rotate(-18deg);
-      filter: drop-shadow(0 18px 22px rgba(88, 30, 46, 0.28));
+      filter: drop-shadow(0 18px 22px rgba(110, 24, 55, 0.28));
     }
 
     .stamper-overlay.active {
@@ -293,7 +293,7 @@
 
     .msg {
       text-align: center;
-      background: #fff9f7;
+      background: #fff7fa;
       border: 1px solid var(--border);
       padding: 15px 16px;
       border-radius: 18px;
@@ -355,14 +355,14 @@
 
     .celebration-sub {
       color: #fff;
-      background: linear-gradient(135deg, var(--accent), #b84a62);
-      border: 2px solid var(--gold);
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      border: 2px solid #fff6ec;
       padding: 9px 22px;
       border-radius: 999px;
       font-size: 16px;
       font-weight: 800;
       transform: rotate(-4deg);
-      box-shadow: 0 12px 26px rgba(122, 46, 66, 0.22);
+      box-shadow: 0 12px 26px rgba(158, 42, 83, 0.24);
     }
 
     .celebration-banner.show .celebration-text {
@@ -426,16 +426,16 @@
   </div>
 
   <svg class="stamper-overlay" id="stamperOverlay" viewBox="0 0 120 140" aria-hidden="true">
-    <ellipse cx="60" cy="116" rx="44" ry="16" fill="#6f1d26" stroke="#d4af6a" stroke-width="5"/>
-    <ellipse cx="60" cy="111" rx="44" ry="16" fill="#9e1b24" stroke="#e5c37e" stroke-width="4"/>
-    <ellipse cx="60" cy="111" rx="33" ry="11" fill="none" stroke="#ffd996" stroke-width="2" stroke-dasharray="4 3"/>
+    <ellipse cx="60" cy="116" rx="44" ry="16" fill="#6e1837" stroke="#e09f68" stroke-width="5"/>
+    <ellipse cx="60" cy="111" rx="44" ry="16" fill="#9e2a53" stroke="#f3c596" stroke-width="4"/>
+    <ellipse cx="60" cy="111" rx="33" ry="11" fill="none" stroke="#ffe5c4" stroke-width="2" stroke-dasharray="4 3"/>
     <rect x="46" y="42" width="28" height="68" rx="8" fill="url(#goldGrad)"/>
-    <circle cx="60" cy="34" r="24" fill="#5e1720" stroke="#d4af6a" stroke-width="3"/>
+    <circle cx="60" cy="34" r="24" fill="#5e132d" stroke="#e09f68" stroke-width="3"/>
     <defs>
       <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#9e742d"/>
-        <stop offset="45%" stop-color="#f3d59b"/>
-        <stop offset="100%" stop-color="#8b6222"/>
+        <stop offset="0%" stop-color="#b57742"/>
+        <stop offset="45%" stop-color="#f8d8b5"/>
+        <stop offset="100%" stop-color="#9e6232"/>
       </linearGradient>
     </defs>
   </svg>
@@ -534,7 +534,7 @@
     }
 
     function spawnRainDropBatch(pieces = 18, emojis = 12) {
-      const colors = ["#16a34a", "#d4a45a", "#7a2e42", "#22c55e", "#f59e0b", "#38bdf8", "#ec4899"];
+      const colors = ["#16a34a", "#e09f68", "#9e2a53", "#22c55e", "#f59e0b", "#38bdf8", "#ec4899"];
       const emojiSet = ["🎉", "🎊", "✨", "🌟", "🥳", "🍬", "🎁", "🎈", "💫"];
 
       for (let i = 0; i < pieces; i++) {
@@ -574,7 +574,6 @@
         celebrationBanner.classList.remove("show");
       }, 3500);
 
-      // نزول تدريجي كالمطر لمدة 3.5 ثواني
       const waveDelays = [0, 550, 1150, 1750, 2350];
       waveDelays.forEach((delay, idx) => {
         const timerId = setTimeout(() => {
