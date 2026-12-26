@@ -3,146 +3,531 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بطاقة ولاء الياسمينة</title>
+  <title>كرت ولاء الياسمينة</title>
   <style>
     :root {
-      --bg: #f6efe6;
-      --card: #fcf8f3;
-      --ink: #3b231a;
-      --muted: #7a5c4e;
-      --accent: #6e1d2b;
-      --line: rgba(59, 35, 26, 0.18);
-      --empty: #efe5d8;
-      --empty-border: #cbb7a3;
-      --filled: #2e7d5b;
+      --bg: #faf4ec;
+      --bg-grad: radial-gradient(circle at top, #fffdf9 0%, #f5eadc 55%, #ead6c0 100%);
+      --card-grad: linear-gradient(168deg, #fffefb 0%, #fbf3e7 54%, #f2e1cc 100%);
+      --ink: #2a1515;
+      --muted: #75544c;
+      --accent: #8f2430;
+      --accent-dark: #5c1119;
+      --gold: #d4a04a;
+      --gold-soft: #fdf2dc;
+      --border: #e6cdb2;
+      --ok: #15803d;
+      --ok-bg: #e8f8ee;
+      --progress: 0%;
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 18px;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: var(--bg);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg-grad);
       color: var(--ink);
-    }
-    .card {
-      width: 100%;
-      max-width: 410px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 24px;
-      padding: 22px 18px;
-      box-shadow: 0 14px 30px rgba(59, 35, 26, 0.12);
-    }
-    .top {
+      min-height: 100vh;
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
-      margin-bottom: 12px;
+      padding: 20px;
+      overflow-x: hidden;
     }
-    h1 { margin: 0; font-size: 21px; }
-    .code-tag {
-      background: rgba(110, 29, 43, 0.12);
-      color: var(--accent);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
+
+    body.screen-shake {
+      animation: screenShake 0.45s cubic-bezier(.36,.07,.19,.97);
     }
-    .rows {
+
+    @keyframes screenShake {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      15% { transform: translate3d(-8px, 4px, 0); }
+      35% { transform: translate3d(8px, -4px, 0); }
+      55% { transform: translate3d(-5px, -3px, 0); }
+      75% { transform: translate3d(4px, 2px, 0); }
+      90% { transform: translate3d(-2px, 1px, 0); }
+    }
+
+    .card-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
-      margin: 18px 0 14px;
     }
-    .row {
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      min-height: 585px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(circle at 90% 8%, rgba(212, 160, 74, 0.22), transparent 42%),
+        radial-gradient(circle at 10% 92%, rgba(185, 28, 28, 0.11), transparent 48%),
+        var(--card-grad);
+      border: 1.5px solid var(--border);
+      border-radius: 30px;
+      padding: 30px 22px 26px;
+      box-shadow: 0 24px 54px rgba(92, 17, 25, 0.14);
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 7px;
+      background: linear-gradient(90deg, var(--gold), #e06d3b, #c92a2a, var(--accent-dark), var(--gold));
+    }
+
+    .card.shake {
+      animation: cardShake 0.34s ease;
+    }
+
+    @keyframes cardShake {
+      0%, 100% { transform: translate(0, 0); }
+      22% { transform: translate(-6px, 4px); }
+      50% { transform: translate(6px, -4px); }
+      78% { transform: translate(-3px, 2px); }
+    }
+
+    .brand-header {
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .badge-top {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(212, 160, 74, 0.18);
+      border: 1px solid rgba(212, 160, 74, 0.45);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 2px 0 0;
+      text-align: center;
+      color: var(--accent-dark);
+      font-size: 28px;
+      letter-spacing: -0.3px;
+    }
+
+    .brand-en {
+      margin-top: 6px;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, var(--gold) 0%, #c94a28 45%, #a81c28 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .row { display: flex; gap: 8px; margin-top: 12px; }
+
+    input {
+      flex: 1;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 160, 74, 0.24);
+    }
+
+    button {
+      border: 0;
+      border-radius: 14px;
+      padding: 13px 18px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    button:active { transform: scale(0.97); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .meta {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 18px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 160, 74, 0.5);
+    }
+
+    .meta-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .meta strong {
+      color: var(--accent-dark);
+      font-size: 21px;
+      font-weight: 900;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(92, 17, 25, 0.1);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: var(--progress);
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #d4a04a, #e06d3b, #d62828, #8f0d19);
+      transition: width 0.35s ease;
+    }
+
+    .stamps {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .stamps-row {
       display: flex;
       justify-content: center;
-      gap: 14px;
+      gap: 16px;
     }
-    .circle {
-      width: 68px;
-      height: 68px;
+
+    .dot {
+      position: relative;
+      width: 78px;
+      height: 78px;
       border-radius: 50%;
-      display: grid;
-      place-items: center;
+      border: 2.5px dashed var(--ring-border, #d7b89c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
       font-size: 22px;
-      font-weight: 800;
-      background: var(--empty);
-      border: 2px solid var(--empty-border);
       color: var(--muted);
+      background: #fffcf7;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.25s ease;
     }
-    .circle.filled {
-      background: var(--filled);
-      border-color: var(--filled);
+
+    .dot[data-step="1"] { --ring-border: #dfb36b; --fill-grad: radial-gradient(circle at 30% 25%, #eab65d, #b57724); --ring-color: rgba(212, 160, 74, 0.75); }
+    .dot[data-step="2"] { --ring-border: #dc8c56; --fill-grad: radial-gradient(circle at 30% 25%, #e68245, #a8471d); --ring-color: rgba(224, 109, 59, 0.78); }
+    .dot[data-step="3"] { --ring-border: #d96452; --fill-grad: radial-gradient(circle at 30% 25%, #df5244, #962224); --ring-color: rgba(214, 40, 40, 0.8); }
+    .dot[data-step="4"] { --ring-border: #cf343d; --fill-grad: radial-gradient(circle at 30% 25%, #d62828, #7d111b); --ring-color: rgba(185, 28, 28, 0.85); }
+    .dot[data-step="5"] { --ring-border: #b91c1c; --fill-grad: radial-gradient(circle at 30% 25%, #ef233c, #59060e); --ring-color: rgba(239, 35, 60, 0.92); }
+
+    .dot.filled {
+      border: 2.5px solid #fff3d6;
+      background: var(--fill-grad);
+      color: #fffdf7;
+      box-shadow: 0 9px 20px var(--ring-color);
+    }
+
+    .dot.filled::after {
+      content: "✓";
+      position: absolute;
+      bottom: -4px;
+      left: -4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--ok);
       color: #fff;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.32);
     }
+
+    .dot.ink-hit {
+      transform: scale(0.9);
+      animation: dotPress 0.32s ease-out;
+    }
+
+    @keyframes dotPress {
+      0% { transform: scale(0.84); }
+      55% { transform: scale(1.14); }
+      100% { transform: scale(1); }
+    }
+
+    .dot.ink-hit::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 3px solid var(--ring-color, rgba(185, 28, 28, 0.8));
+      animation: inkRing 0.65s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes inkRing {
+      0% { transform: scale(0.75); opacity: 0.95; }
+      100% { transform: scale(1.62); opacity: 0; }
+    }
+
+    .stamper-overlay {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 106px;
+      height: 122px;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0;
+      will-change: transform, opacity;
+      transform: translate3d(var(--start-x, 50vw), var(--start-y, -140px), 0) translate(-50%, -50%) scale(2.3) rotate(-18deg);
+      filter: drop-shadow(0 18px 22px rgba(92, 17, 25, 0.32));
+    }
+
+    .stamper-overlay.active {
+      animation: stamperDropAndGone 0.44s cubic-bezier(.45, 0, .9, .55) forwards;
+    }
+
+    @keyframes stamperDropAndGone {
+      0% {
+        opacity: 0;
+        transform: translate3d(var(--start-x), var(--start-y), 0) translate(-50%, -50%) scale(2.35) rotate(-18deg);
+      }
+      14% { opacity: 1; }
+      86% {
+        opacity: 1;
+        transform: translate3d(var(--target-x), var(--target-y), 0) translate(-50%, -50%) scale(0.84) rotate(-3deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--target-x), var(--target-y), 0) translate(-50%, -50%) scale(0.8) rotate(-3deg);
+      }
+    }
+
     .msg {
       text-align: center;
-      margin: 8px 0 0;
-      color: var(--muted);
+      background: #fffaf3;
+      border: 1px solid var(--border);
+      padding: 15px 16px;
+      border-radius: 18px;
+      font-size: 16px;
       font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .msg.ok {
+      background: var(--ok-bg);
+      border-color: rgba(21, 128, 61, 0.28);
+      color: var(--ok);
+    }
+
+    .redeem-pill {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, #c92a2a, #5c1119);
+      padding: 9px 14px;
+      border-radius: 14px;
+      box-shadow: 0 8px 18px rgba(185, 28, 28, 0.25);
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .link-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .hidden { display: none; }
+
+    .celebration-banner {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 55;
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .celebration-banner.show { opacity: 1; }
+
+    .celebration-text {
+      color: #15803d;
+      background: rgba(255, 255, 255, 0.98);
+      border: 3.5px solid #22c55e;
+      padding: 24px 48px;
+      border-radius: 34px;
+      font-size: 66px;
+      font-weight: 900;
+      box-shadow: 0 26px 66px rgba(21, 128, 61, 0.28);
+      transform: rotate(-9deg) scale(0.5);
+    }
+
+    .celebration-sub {
+      color: #fff;
+      background: linear-gradient(135deg, #c92a2a, var(--gold));
+      border: 2px solid #fffdf7;
+      padding: 9px 22px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 800;
+      transform: rotate(-4deg);
+      box-shadow: 0 12px 26px rgba(92, 17, 25, 0.28);
+    }
+
+    .celebration-banner.show .celebration-text {
+      animation: bannerPopTilt 0.55s cubic-bezier(0.2, 1.45, 0.35, 1) forwards, bannerGlow 0.85s ease-in-out 0.45s infinite alternate;
+    }
+
+    @keyframes bannerPopTilt {
+      0% { transform: translateY(20px) rotate(-18deg) scale(0.4); }
+      65% { transform: translateY(-6px) rotate(-6deg) scale(1.18); }
+      100% { transform: translateY(0) rotate(-9deg) scale(1.06); }
+    }
+
+    @keyframes bannerGlow {
+      from { box-shadow: 0 20px 48px rgba(21, 128, 61, 0.24); }
+      to { box-shadow: 0 28px 68px rgba(34, 197, 94, 0.42); }
+    }
+
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 50;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -36px;
+      width: 11px;
+      height: 18px;
+      border-radius: 3px;
+      opacity: 0.96;
+      will-change: transform, opacity;
+      animation: confettiFall var(--dur, 1.9s) linear var(--delay, 0s) forwards;
+    }
+
+    .confetti-emoji {
+      position: absolute;
+      top: -48px;
+      font-size: var(--size, 32px);
+      line-height: 1;
+      opacity: 0.98;
+      will-change: transform, opacity;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.14));
+      animation: confettiFall var(--dur, 2.1s) ease-in var(--delay, 0s) forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translate3d(0, -40px, 0) rotate(0deg); opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translate3d(var(--drift, 50px), 108vh, 0) rotate(720deg); opacity: 0; }
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <div class="top">
-      <h1>حلويات الياسمينة</h1>
-      <span id="cardLabel" class="code-tag">---</span>
+  <div class="confetti-layer" id="confettiLayer"></div>
+
+  <div class="celebration-banner" id="celebrationBanner" aria-live="polite">
+    <div class="celebration-text" id="celebrationText">مبروك!!</div>
+    <div class="celebration-sub">🎉 جاهز لصرف جائزتك من الكاشير ✨</div>
+  </div>
+
+  <svg class="stamper-overlay" id="stamperOverlay" viewBox="0 0 120 140" aria-hidden="true">
+    <ellipse cx="60" cy="116" rx="44" ry="16" fill="#5c1119" stroke="#d4a04a" stroke-width="5"/>
+    <ellipse cx="60" cy="111" rx="44" ry="16" fill="#b91c1c" stroke="#f3cf87" stroke-width="4"/>
+    <ellipse cx="60" cy="111" rx="33" ry="11" fill="none" stroke="#fff3d6" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="46" y="42" width="28" height="68" rx="8" fill="url(#royalGold)"/>
+    <circle cx="60" cy="34" r="24" fill="#420a10" stroke="#d4a04a" stroke-width="3"/>
+    <defs>
+      <linearGradient id="royalGold" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#a87526"/>
+        <stop offset="45%" stop-color="#f8e1a6"/>
+        <stop offset="100%" stop-color="#8a5d1b"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="card-wrap" id="cardWrap">
+    <div class="card" id="cardBox">
+      <div class="brand-header">
+        <div class="badge-top">بطاقة ولاء VIP</div>
+        <h1>حلويات الياسمينة</h1>
+        <div class="brand-en">AlYasmina Sweets</div>
+        <div class="sub">كل ختم يقرّبك أكثر للأحمر الملكي</div>
+      </div>
+
+      <div id="phoneBox" class="hidden">
+        <div class="row">
+          <input id="phoneInput" type="tel" inputmode="tel" placeholder="أدخل رقم هاتفك (مرة واحدة)" />
+          <button id="savePhoneBtn" type="button">تفعيل</button>
+        </div>
+      </div>
+
+      <div class="meta">
+        <div class="meta-top">
+          <span id="cardLabel">البطاقة: —</span>
+          <strong id="countLabel">0 / 5 أختام</strong>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="stamps" id="stampsGrid"></div>
+      <div class="msg" id="msg">جاري التحقق من الجلسة...</div>
+      <div class="redeem-pill hidden" id="redeemPill">🎁 أرِ هذه الشاشة للكاشير لاستلام جائزتك</div>
+
+      <div class="actions">
+        <button id="changePhoneBtn" class="link-btn hidden" type="button">تغيير الرقم المحفوظ</button>
+      </div>
     </div>
+  </div>
 
-    <div class="rows">
-      <div id="rowTop" class="row"></div>
-      <div id="rowBottom" class="row"></div>
-    </div>
-
-    <p id="msg" class="msg">الأختام: 0 / 5</p>
-  </main>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    const SUPABASE_URL = "https://httszgngnwzqkqwmnpsj.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable_ujGXwQmUkeCMeAiqzkPtKQ_m2m7u_4T";
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-    const params = new URLSearchParams(location.search);
-    const code = (params.get("card") || localStorage.getItem("yasmina_last_card") || "YAS-104").trim().toUpperCase();
-    document.getElementById("cardLabel").textContent = code;
-
-    function paint(stamps) {
-      const top = document.getElementById("rowTop");
-      const bottom = document.getElementById("rowBottom");
-      top.innerHTML = "";
-      bottom.innerHTML = "";
-      for (let i = 1; i <= 5; i++) {
-        const el = document.createElement("div");
-        el.className = "circle" + (i <= stamps ? " filled" : "");
-        el.textContent = i <= stamps ? "✓" : i;
-        if (i <= 3) top.appendChild(el);
-        else bottom.appendChild(el);
-      }
-      document.getElementById("msg").textContent = `الأختام: ${stamps} / 5`;
-    }
-
-    async function load() {
-      paint(0);
-      const { data, error } = await sb
-        .from("cards")
-        .select("stamps")
-        .eq("card_code", code)
-        .maybeSingle();
-      if (error) {
-        document.getElementById("msg").textContent = "تعذر قراءة البطاقة";
-        return;
-      }
-      paint(data?.stamps ?? 0);
-    }
-
-    load();
-  </script>
-</body>
-</html>
+  <script type="module">
+    import { createClient } from
