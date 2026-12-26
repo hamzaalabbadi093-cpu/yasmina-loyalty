@@ -5,157 +5,334 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>كاشير الياسمينة</title>
   <style>
-    body { margin:0; font-family:system-ui,sans-serif; background:#191412; color:#fff; min-height:100vh; display:flex; justify-content:center; align-items:center; padding:18px; }
-    .box { width:100%; max-width:420px; background:#27201d; border-radius:24px; padding:24px; text-align:center; }
-    h1 { margin:0 0 8px; font-size:22px; }
-    .muted { color:#b9aba4; font-size:13px; margin-bottom:16px; }
-    #qrBox { background:#fff; padding:14px; border-radius:18px; display:inline-block; margin:10px auto 14px; min-width:220px; min-height:220px; }
-    input { width:100%; padding:13px; border-radius:12px; border:0; font-size:16px; margin-bottom:10px; box-sizing:border-box; }
-    button { width:100%; padding:14px; border:0; border-radius:12px; font-size:16px; font-weight:700; cursor:pointer; margin-top:6px; }
-    .add { background:#22a06b; color:#fff; }
-    .redeem { background:#d97706; color:#fff; }
-    .secondary { background:#443934; color:#fff; }
-    .cardInfo { background:#352b27; border-radius:16px; padding:16px; margin-bottom:12px; }
-    .status { margin-top:12px; font-size:14px; min-height:22px; color:#f3e6e9; }
-    .hidden { display:none; }
+    :root {
+      --bg-dark: #111013;
+      --panel-dark: #19171c;
+      --panel-elevated: #221f26;
+      --text-main: #f3efea;
+      --text-dim: #a69fa8;
+      --accent-wine: #8c2639;
+      --accent-gold: #c89d54;
+      --ok-green: #2e7d5b;
+      --err-red: #b83a4b;
+      --line: rgba(255, 255, 255, 0.09);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #0d0c0f 0%, var(--bg-dark) 100%);
+      color: var(--text-main);
+    }
+
+    .box {
+      width: 100%;
+      max-width: 430px;
+      background: var(--panel-dark);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .muted {
+      color: var(--text-dim);
+      font-size: 13px;
+      margin: 0 0 14px;
+    }
+
+    .status-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(200, 157, 84, 0.14);
+      color: var(--accent-gold);
+      border: 1px solid rgba(200, 157, 84, 0.35);
+      white-space: nowrap;
+    }
+
+    .status-pill.suspended {
+      background: rgba(184, 58, 75, 0.18);
+      color: #ff9aa7;
+      border-color: rgba(184, 58, 75, 0.45);
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--panel-elevated);
+      color: var(--text-main);
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: 0;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .add {
+      background: var(--ok-green);
+      color: #fff;
+    }
+
+    .redeem {
+      background: var(--accent-wine);
+      color: #fff;
+    }
+
+    .secondary {
+      margin-top: 10px;
+      background: var(--panel-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--line);
+      font-size: 13px;
+      padding: 11px;
+    }
+
+    .cardInfo {
+      margin-top: 14px;
+      padding: 13px;
+      border-radius: 14px;
+      background: var(--panel-elevated);
+      border: 1px solid var(--line);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .msg {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      display: none;
+      border: 1px solid transparent;
+    }
+
+    .msg.ok {
+      display: block;
+      background: rgba(46, 125, 91, 0.18);
+      border-color: rgba(46, 125, 91, 0.45);
+      color: #9ce5c4;
+    }
+
+    .msg.err {
+      display: block;
+      background: rgba(184, 58, 75, 0.18);
+      border-color: rgba(184, 58, 75, 0.45);
+      color: #ffb3bd;
+    }
+
+    #qrBox {
+      margin-top: 12px;
+      background: #fff;
+      color: #111;
+      padding: 12px;
+      border-radius: 14px;
+      display: none;
+      text-align: center;
+    }
   </style>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 </head>
 <body>
   <div class="box">
-    <h1>كاشير الياسمينة</h1>
-    <div class="muted" id="subText">اطلب من الزبون مسح الرمز</div>
+    <div class="top">
+      <h1>كاشير الياسمينة</h1>
+      <span id="subBadge" class="status-pill">جاهز</span>
+    </div>
+    <p class="muted">إدارة الأختام وصرف الجوائز عبر السيرفر</p>
 
-    <div id="qrView">
-      <div id="qrBox"></div>
-      <div class="muted" id="linkPreview" style="word-break:break-all;font-size:11px;"></div>
-      <button id="refreshQrBtn" class="secondary" type="button">توليد QR جديد</button>
+    <div class="field">
+      <label for="pinInput">رمز الكاشير (PIN)</label>
+      <input id="pinInput" type="password" inputmode="numeric" placeholder="أدخل الرمز" autocomplete="off" />
     </div>
 
-    <div id="actionView" class="hidden">
-      <div class="cardInfo">
-        <div id="cCode" style="font-size:20px;font-weight:800;">—</div>
-        <div id="cPhone" class="muted" style="margin:4px 0;">—</div>
-        <div id="cStamps" style="font-size:16px;color:#6ee7b7;">0 / 5 أختام</div>
-      </div>
+    <div class="field">
+      <label for="cardCodeInput">رمز البطاقة</label>
+      <input id="cardCodeInput" type="text" placeholder="مثال: YAS-104" autocomplete="off" />
+    </div>
 
-      <input id="pinInput" type="password" inputmode="numeric" placeholder="أدخل رمز الكاشير (PIN)" />
+    <div class="field">
+      <label for="phoneInput">رقم الهاتف (اختياري)</label>
+      <input id="phoneInput" type="tel" inputmode="tel" placeholder="07xxxxxxxx" />
+    </div>
+
+    <div class="row">
       <button id="addBtn" class="add" type="button">+1 ختم</button>
-      <button id="redeemBtn" class="redeem" type="button">صرف الجائزة (0)</button>
-      <button id="nextCustomerBtn" class="secondary" type="button">زبون جديد (QR جديد)</button>
+      <button id="redeemBtn" class="redeem" type="button">صرف جائزة</button>
     </div>
 
-    <div class="status" id="status"></div>
+    <button id="qrBtn" class="secondary" type="button">إظهار / إخفاء QR للبطاقة</button>
+    <div id="qrBox"></div>
+
+    <div id="msg" class="msg"></div>
+
+    <div id="cardInfo" class="cardInfo">
+      الحالة: بانتظار أول عملية.
+    </div>
   </div>
 
-  <script type="module">
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-    const SUPABASE_URL = "https://httszgngnwzqkgwmnpsj.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_ujGXwQmUkeCMeAiqzkPtKQ_m2m7u_4T";
-    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    const SUPABASE_URL = "https://httszgngnwzqkqwmnpsj.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_ujGXwQmUkeCMeAiqzkPtKQ_m2m7u_4T";
+    const STORAGE_KEY_PIN = "yasmina_cashier_pin_v1";
 
-    const qrView = document.getElementById("qrView");
-    const actionView = document.getElementById("actionView");
-    const qrBox = document.getElementById("qrBox");
-    const linkPreview = document.getElementById("linkPreview");
-    const subText = document.getElementById("subText");
-    const cCode = document.getElementById("cCode");
-    const cPhone = document.getElementById("cPhone");
-    const cStamps = document.getElementById("cStamps");
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
     const pinInput = document.getElementById("pinInput");
-    const statusEl = document.getElementById("status");
+    const cardCodeInput = document.getElementById("cardCodeInput");
+    const phoneInput = document.getElementById("phoneInput");
+    const addBtn = document.getElementById("addBtn");
+    const redeemBtn = document.getElementById("redeemBtn");
+    const qrBtn = document.getElementById("qrBtn");
+    const qrBox = document.getElementById("qrBox");
+    const msgEl = document.getElementById("msg");
+    const cardInfoEl = document.getElementById("cardInfo");
+    const subBadge = document.getElementById("subBadge");
 
-    let activeCardCode = null;
-    let sessionChannel = null;
+    const savedPin = sessionStorage.getItem(STORAGE_KEY_PIN);
+    if (savedPin) pinInput.value = savedPin;
 
-    if (localStorage.getItem("yas_cashier_pin")) {
-      pinInput.value = localStorage.getItem("yas_cashier_pin");
+    function showMsg(type, text) {
+      msgEl.className = "msg " + type;
+      msgEl.textContent = text;
     }
 
-    function drawQr(text) {
-      const qr = qrcode(0, "M");
-      qr.addData(text);
-      qr.make();
-      qrBox.innerHTML = qr.createImgTag(6, 0);
-      linkPreview.textContent = text;
+    function setSuspendedUI(suspended, label = "موقوف") {
+      subBadge.textContent = label;
+      subBadge.classList.toggle("suspended", suspended);
+      addBtn.disabled = suspended;
+      redeemBtn.disabled = suspended;
     }
 
-    async function createSession() {
-      statusEl.textContent = "جاري إنشاء رمز QR...";
-      qrView.classList.remove("hidden");
-      actionView.classList.add("hidden");
-      subText.textContent = "اطلب من الزبون مسح الرمز";
-
-      if (sessionChannel) await supabase.removeChannel(sessionChannel);
-
-      const token = crypto.randomUUID().replace(/-/g, "").slice(0, 12);
-      const { error } = await supabase.from("scan_sessions").insert({ session_token: token });
-      if (error) {
-        statusEl.textContent = "تعذر إنشاء الجلسة: " + error.message;
-        return;
+    function mapError(err) {
+      const raw = (err?.message || "").toUpperCase();
+      if (raw.includes("SUBSCRIPTION_UNPAID") || raw.includes("SUBSCRIPTION_SUSPENDED")) {
+        setSuspendedUI(true, "موقوف");
+        return "الخدمة متوقفة حالياً بسبب الاشتراك.";
       }
-
-      const customerUrl = `${location.origin}/?s=${encodeURIComponent(token)}`;
-      drawQr(customerUrl);
-      statusEl.textContent = "بانتظار مسح الزبون...";
-
-      sessionChannel = supabase
-        .channel(`session-${token}`)
-        .on(
-          "postgres_changes",
-          { event: "UPDATE", schema: "public", table: "scan_sessions", filter: `session_token=eq.${token}` },
-          async (payload) => {
-            const row = payload.new;
-            if (row.status === "linked" && row.card_code) {
-              activeCardCode = row.card_code;
-              cCode.textContent = row.card_code;
-              cPhone.textContent = row.phone ? `هاتف: ${row.phone}` : "";
-
-              const { data: card } = await supabase.from("cards").select("stamps").eq("card_code", row.card_code).maybeSingle();
-              cStamps.textContent = `${card?.stamps ?? 0} / 5 أختام`;
-
-              qrView.classList.add("hidden");
-              actionView.classList.remove("hidden");
-              subText.textContent = "تم ربط الزبون — أدخل PIN وأضف الختم";
-              statusEl.textContent = "";
-            }
-          }
-        )
-        .subscribe();
+      if (raw.includes("INVALID_PIN")) return "رمز الكاشير غير صحيح.";
+      if (raw.includes("CARD_ALREADY_FULL")) return "البطاقة مكتملة (5/5)، يجب صرف الجائزة أولاً.";
+      if (raw.includes("NOT_ENOUGH_STAMPS")) return "لا توجد أختام كافية لصرف الجائزة.";
+      if (raw.includes("INVALID_CARD_CODE")) return "أدخل رمز بطاقة صحيح.";
+      return err?.message || "حدث خطأ غير متوقع.";
     }
 
-    async function doAction(action) {
+    async function runAction(action) {
       const pin = pinInput.value.trim();
-      if (!pin || !activeCardCode) {
-        statusEl.textContent = "أدخل رمز PIN.";
-        return;
+      const cardCode = cardCodeInput.value.trim().toUpperCase();
+      const phone = phoneInput.value.trim() || null;
+
+      if (!pin) return showMsg("err", "أدخل رمز الكاشير أولاً.");
+      if (!cardCode) return showMsg("err", "أدخل رمز البطاقة.");
+
+      sessionStorage.setItem(STORAGE_KEY_PIN, pin);
+      addBtn.disabled = true;
+      redeemBtn.disabled = true;
+
+      try {
+        const { data, error } = await sb.rpc("cashier_stamp_action", {
+          p_card_code: cardCode,
+          p_pin: pin,
+          p_action: action,
+          p_phone: phone
+        });
+
+        if (error) throw error;
+
+        const row = Array.isArray(data) ? data[0] : data;
+        setSuspendedUI(false, "نشط");
+        cardCodeInput.value = row?.card_code || cardCode;
+        cardInfoEl.innerHTML =
+          `البطاقة: <strong>${row?.card_code || cardCode}</strong><br>` +
+          `الأختام الحالية: <strong>${row?.stamps ?? 0} / 5</strong><br>` +
+          `آخر إجراء: ${action === "add" ? "إضافة ختم (+1)" : "صرف جائزة"}`;
+
+        showMsg("ok", action === "add" ? "تمت إضافة الختم بنجاح." : "تم صرف الجائزة وتصفير البطاقة.");
+      } catch (err) {
+        showMsg("err", mapError(err));
+      } finally {
+        if (!subBadge.classList.contains("suspended")) {
+          addBtn.disabled = false;
+          redeemBtn.disabled = false;
+        }
       }
-      localStorage.setItem("yas_cashier_pin", pin);
-
-      const { data, error } = await supabase.rpc("cashier_stamp_action", {
-        p_card_code: activeCardCode,
-        p_pin: pin,
-        p_action: action,
-        p_phone: null
-      });
-
-      if (error) {
-        statusEl.textContent = error.message.includes("INVALID_PIN") ? "رمز PIN غلط." : "فشل تنفيذ العملية.";
-        return;
-      }
-
-      const row = Array.isArray(data) ? data[0] : data;
-      const nextStamps = row?.stamps ?? 0;
-      cStamps.textContent = `${nextStamps} / 5 أختام`;
-      statusEl.textContent = action === "add" ? `تمت إضافة ختم (${nextStamps}/5).` : "تم صرف الجائزة وتصفير البطاقة.";
     }
 
-    document.getElementById("refreshQrBtn").addEventListener("click", createSession);
-    document.getElementById("nextCustomerBtn").addEventListener("click", createSession);
-    document.getElementById("addBtn").addEventListener("click", () => doAction("add"));
-    document.getElementById("redeemBtn").addEventListener("click", () => doAction("redeem"));
+    addBtn.addEventListener("click", () => runAction("add"));
+    redeemBtn.addEventListener("click", () => runAction("redeem"));
 
-    createSession();
+    qrBtn.addEventListener("click", () => {
+      const code = cardCodeInput.value.trim().toUpperCase();
+      if (!code) return showMsg("err", "اكتب رمز البطاقة لتوليد QR.");
+
+      if (qrBox.style.display === "block") {
+        qrBox.style.display = "none";
+        return;
+      }
+
+      qrBox.innerHTML = "";
+      qrBox.style.display = "block";
+      const cardUrl = `${location.origin}${location.pathname.replace("cashier.html", "")}?card=${encodeURIComponent(code)}`;
+      new QRCode(qrBox, { text: cardUrl, width: 170, height: 170 });
+    });
   </script>
 </body>
 </html>
