@@ -6,17 +6,18 @@
   <title>كاشير الياسمينة</title>
   <style>
     :root {
-      --bg: #181210;
-      --panel: #241b18;
-      --panel-2: #2e221e;
-      --ink: #f6efe6;
-      --muted: #c8b4a4;
-      --accent: #6e1d2b;
-      --accent-2: #8f2430;
-      --gold: #a4764b;
-      --ok: #2e7d5b;
-      --warn: #8a5a2b;
-      --border: rgba(246, 239, 230, 0.14);
+      --bg: #f2f8fa;
+      --bg-grad: radial-gradient(circle at top, #fbfeff 0%, #e6f3f8 52%, #d4eaf2 100%);
+      --card-grad: linear-gradient(165deg, #ffffff 0%, #f6fcfe 55%, #e7f4f8 100%);
+      --ink: #16303d;
+      --muted: #4f7282;
+      --accent: #1d5f7a;
+      --accent-dark: #124154;
+      --gold: #e06d53;
+      --gold-soft: #fff1ed;
+      --border: #c5e0ea;
+      --ok: #15803d;
+      --warn: #c2410c;
     }
 
     * { box-sizing: border-box; }
@@ -24,182 +25,154 @@
     body {
       margin: 0;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: radial-gradient(circle at top, #2c1f1b 0%, var(--bg) 70%);
+      background: var(--bg-grad);
       color: var(--ink);
     }
 
-    .box {
+    .card {
       width: 100%;
       max-width: 420px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 26px;
-      padding: 24px 20px;
+      background: var(--card-grad);
+      border: 1.5px solid var(--border);
+      border-radius: 30px;
+      padding: 28px 22px;
       text-align: center;
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 22px 50px rgba(29, 95, 122, 0.14);
     }
 
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 700;
-      color: #f3d2c1;
-      background: rgba(110, 29, 43, 0.35);
-      border: 1px solid rgba(164, 118, 75, 0.4);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
+    h1 {
+      margin: 0;
+      color: var(--accent);
+      font-size: 26px;
     }
 
-    h1 { margin: 0; font-size: 22px; }
+    .sub {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
 
-    .code {
-      font-size: 22px;
+    .code-box {
+      margin: 14px 0;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(224, 109, 83, 0.35);
+      color: var(--accent-dark);
       font-weight: 900;
-      margin: 10px 0 14px;
-      color: #f5d8c8;
-      letter-spacing: 0.5px;
+      font-size: 20px;
     }
 
     .qr-wrap {
-      background: #fcf8f3;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
       padding: 16px;
-      border-radius: 20px;
       display: inline-flex;
-      align-items: center;
       justify-content: center;
-      border: 2px solid var(--gold);
-      margin-bottom: 12px;
+      align-items: center;
       min-width: 228px;
       min-height: 228px;
+      margin-bottom: 12px;
     }
 
-    .session-link {
+    .url-text {
       font-size: 12px;
       color: var(--muted);
       word-break: break-all;
-      background: var(--panel-2);
-      padding: 8px 10px;
-      border-radius: 12px;
+      background: #f5fbfd;
       border: 1px solid var(--border);
-      margin-bottom: 12px;
-    }
-
-    .field-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    input {
-      flex: 1;
-      padding: 12px 14px;
       border-radius: 14px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-      color: var(--ink);
-      font-size: 15px;
-      font-weight: 700;
-      outline: none;
+      padding: 8px 10px;
+      margin-bottom: 14px;
     }
 
-    input::placeholder { color: var(--muted); font-weight: 500; }
+    .stamps-box {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--accent-dark);
+      background: var(--gold-soft);
+      border: 1px solid rgba(224, 109, 83, 0.35);
+      border-radius: 18px;
+      padding: 16px;
+      margin: 14px 0 18px;
+    }
 
-    .btns { display: grid; gap: 10px; margin-top: 8px; }
+    .btns {
+      display: grid;
+      gap: 10px;
+    }
 
     button {
-      padding: 13px 16px;
       border: 0;
       border-radius: 14px;
-      font-size: 15px;
+      padding: 14px 16px;
+      font-size: 16px;
       font-weight: 800;
       cursor: pointer;
+      color: #fff;
       transition: transform 0.14s ease, opacity 0.2s ease;
     }
 
     button:active { transform: scale(0.97); }
     button:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    .primary { background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #fff9f4; }
-    .ok { background: var(--ok); color: #fff; }
-    .warn { background: var(--warn); color: #fff; }
-    .ghost { background: var(--panel-2); color: var(--ink); border: 1px solid var(--border); }
-
-    .customer-tag {
-      display: inline-block;
-      margin-bottom: 10px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 800;
-      background: var(--panel-2);
+    .btn-add { background: var(--ok); }
+    .btn-reset { background: var(--warn); }
+    .btn-back { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); }
+    .btn-ghost {
+      background: #ffffff;
+      color: var(--accent-dark);
       border: 1px solid var(--border);
-      color: #f5d8c8;
+      font-size: 14px;
+      padding: 11px 14px;
     }
 
-    .stamps-box {
-      background: var(--panel-2);
+    .status {
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f5fbfd;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      margin-bottom: 12px;
-      font-weight: 800;
-      font-size: 18px;
-      color: #f6efe6;
+      border-radius: 14px;
+      padding: 10px 12px;
     }
 
     .hidden { display: none; }
-
-    .status {
-      min-height: 24px;
-      margin-top: 14px;
-      font-size: 13px;
-      line-height: 1.5;
-      color: #f3d2c1;
-      background: rgba(0, 0, 0, 0.22);
-      border-radius: 12px;
-      padding: 8px 10px;
-    }
   </style>
 </head>
 <body>
-  <div class="box">
-    <!-- شاشة 1: QR -->
-    <section id="qrView">
-      <div class="badge">كاشير الياسمينة</div>
-      <h1>امسح الكود لفتح البطاقة</h1>
-      <div id="qrCodeLabel" class="code">YAS-104</div>
+  <div class="card">
+    <!-- شاشة الكود -->
+    <section id="qrScreen">
+      <h1>كاشير الياسمينة</h1>
+      <div class="sub">امسح الكود لفتح البطاقة</div>
+      <div id="qrCodeLabel" class="code-box">YAS-101</div>
       <div class="qr-wrap"><div id="qrcode"></div></div>
-      <div id="sessionUrlText" class="session-link"></div>
+      <div id="urlText" class="url-text"></div>
 
       <div class="btns">
-        <button id="newCodeBtn" class="primary" type="button">توليد كود جديد</button>
-        <button id="openManageBtn" class="ghost" type="button">خيارات الزبون</button>
+        <button id="simulateScanBtn" class="btn-back" type="button">فتح الخيارات (بعد المسح)</button>
+        <button id="newCodeBtn" class="btn-ghost" type="button">كود جديد</button>
       </div>
     </section>
 
-    <!-- شاشة 2: خيارات الزبون -->
-    <section id="manageView" class="hidden">
-      <div class="badge">إدارة بطاقة الزبون</div>
-      <div id="customerTypeTag" class="customer-tag">بانتظار رقم الزبون</div>
-      <div id="manageCodeLabel" class="code">YAS-104</div>
-
-      <div class="field-row">
-        <input id="phoneInput" type="tel" inputmode="tel" placeholder="رقم الزبون (مثال: 079...)" />
-        <button id="checkPhoneBtn" class="ghost" type="button">فحص</button>
-      </div>
-
-      <div id="stampsLabel" class="stamps-box">الأختام: 0 / 5</div>
+    <!-- شاشة الخيارات (3 كبسات فقط) -->
+    <section id="actionsScreen" class="hidden">
+      <h1>خيارات البطاقة</h1>
+      <div id="manageCodeLabel" class="code-box">YAS-101</div>
+      <div id="stampsLabel" class="stamps-box">0 / 5 أختام</div>
 
       <div class="btns">
-        <button id="addBtn" class="ok" type="button">+1 ختم</button>
-        <button id="resetBtn" class="warn" type="button">تصفير البطاقة</button>
-        <button id="manageNewCodeBtn" class="primary" type="button">توليد كود جديد</button>
-        <button id="backQrBtn" class="ghost" type="button">رجوع لصفحة QR</button>
+        <button id="addStampBtn" class="btn-add" type="button">+1</button>
+        <button id="resetStampBtn" class="btn-reset" type="button">تصفير</button>
+        <button id="backCodeBtn" class="btn-back" type="button">رجوع للكود</button>
       </div>
     </section>
 
@@ -207,260 +180,192 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
     const SUPABASE_URL = "https://httszgngnwzqkgwmnpsj.supabase.co";
     const SUPABASE_KEY = "sb_publishable_ujGXwQmUkeCMeAiqzkPtKQ_m2m7u_4T";
-    const BASE_URL = "https://hamzaalabbadi093-cpu.github.io/yasmina-loyalty/";
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    const sb = (window.supabase && typeof window.supabase.createClient === "function")
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-      : null;
+    const CARD_PAGE_URL = "https://hamzaalabbadi093-cpu.github.io/yasmina-loyalty/";
 
-    const LOCAL_CARDS_KEY = "yasmina_cards_db_v1";
-    const LOCAL_PHONES_KEY = "yasmina_phones_db_v1";
-
-    const qrView = document.getElementById("qrView");
-    const manageView = document.getElementById("manageView");
+    const qrScreen = document.getElementById("qrScreen");
+    const actionsScreen = document.getElementById("actionsScreen");
     const qrCodeLabel = document.getElementById("qrCodeLabel");
     const manageCodeLabel = document.getElementById("manageCodeLabel");
-    const sessionUrlText = document.getElementById("sessionUrlText");
-    const customerTypeTag = document.getElementById("customerTypeTag");
-    const phoneInput = document.getElementById("phoneInput");
+    const urlText = document.getElementById("urlText");
     const stampsLabel = document.getElementById("stampsLabel");
     const statusEl = document.getElementById("status");
 
-    function readJson(key, fallback) {
-      try {
-        return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback));
-      } catch (_) {
-        return fallback;
-      }
-    }
-
-    function writeJson(key, val) {
-      try {
-        localStorage.setItem(key, JSON.stringify(val));
-      } catch (_) {}
-    }
-
-    function normalizePhone(raw) {
-      return String(raw || "").replace(/\D+/g, "").trim();
-    }
+    const addStampBtn = document.getElementById("addStampBtn");
+    const resetStampBtn = document.getElementById("resetStampBtn");
+    const backCodeBtn = document.getElementById("backCodeBtn");
+    const simulateScanBtn = document.getElementById("simulateScanBtn");
+    const newCodeBtn = document.getElementById("newCodeBtn");
 
     function makeToken() {
       return "s_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
     }
 
-    function setStatus(msg) {
-      statusEl.textContent = msg;
+    function makeCardCode() {
+      return "YAS-" + Math.floor(100 + Math.random() * 900);
     }
 
-    const params = new URLSearchParams(location.search);
-    let currentCode = (params.get("card") || localStorage.getItem("yasmina_card_code") || "YAS-104").trim().toUpperCase();
-    let currentToken = (params.get("s") || localStorage.getItem("yasmina_session_token") || makeToken()).trim();
-    let currentPhone = normalizePhone(params.get("phone") || localStorage.getItem("yasmina_last_phone") || "");
-    let currentStamps = 0;
+    let cardCode = localStorage.getItem("cashier_card_code") || makeCardCode();
+    let sessionToken = localStorage.getItem("cashier_session_token") || makeToken();
+    let stamps = 0;
+    let pollTimer = null;
 
-    function persistState() {
-      localStorage.setItem("yasmina_card_code", currentCode);
-      localStorage.setItem("yasmina_session_token", currentToken);
-      if (currentPhone) localStorage.setItem("yasmina_last_phone", currentPhone);
+    function setStatus(text) {
+      statusEl.textContent = text;
     }
 
     function buildScanUrl() {
-      const u = new URL(BASE_URL);
-      u.searchParams.set("card", currentCode);
-      u.searchParams.set("s", currentToken);
-      u.searchParams.set("scanned", "1");
+      const u = new URL(CARD_PAGE_URL);
+      u.searchParams.set("s", sessionToken);
       return u.toString();
     }
 
     function renderQR() {
-      qrCodeLabel.textContent = currentCode;
-      manageCodeLabel.textContent = currentCode;
+      qrCodeLabel.textContent = cardCode;
+      manageCodeLabel.textContent = cardCode;
       const url = buildScanUrl();
-      sessionUrlText.textContent = url;
+      urlText.textContent = url;
 
-      const target = document.getElementById("qrcode");
-      target.innerHTML = "";
+      const box = document.getElementById("qrcode");
+      box.innerHTML = "";
       if (typeof QRCode === "function") {
-        new QRCode(target, {
+        new QRCode(box, {
           text: url,
           width: 196,
           height: 196,
-          colorDark: "#241b18",
-          colorLight: "#fcf8f3"
+          colorDark: "#124154",
+          colorLight: "#ffffff"
         });
       }
     }
 
-    function getLocalCardStamps(code) {
-      const db = readJson(LOCAL_CARDS_KEY, {});
-      return Number(db[code]?.stamps ?? 0);
+    function renderStamps() {
+      stamps = Math.max(0, Math.min(5, Number(stamps) || 0));
+      stampsLabel.textContent = `${stamps} / 5 أختام`;
     }
 
-    function saveLocalCard(code, stamps, phone) {
-      const db = readJson(LOCAL_CARDS_KEY, {});
-      db[code] = { stamps: Number(stamps), phone: phone || db[code]?.phone || "", updatedAt: Date.now() };
-      writeJson(LOCAL_CARDS_KEY, db);
-    }
-
-    function checkCustomerType(phone) {
-      const clean = normalizePhone(phone);
-      if (!clean) {
-        customerTypeTag.textContent = "بانتظار رقم الزبون";
-        return;
-      }
-      const phones = readJson(LOCAL_PHONES_KEY, {});
-      if (phones[clean]) {
-        customerTypeTag.textContent = `زبون سابق (${phones[clean].visits || 1} زيارة)`;
-      } else {
-        customerTypeTag.textContent = "زبون جديد (أول مرة)";
-      }
-    }
-
-    function registerCustomerPhone(phone, incrementVisit = false) {
-      const clean = normalizePhone(phone);
-      if (!clean) return;
-      currentPhone = clean;
-      phoneInput.value = clean;
-
-      const phones = readJson(LOCAL_PHONES_KEY, {});
-      const isNew = !phones[clean];
-      if (isNew) {
-        phones[clean] = { cardCode: currentCode, visits: 1, createdAt: Date.now() };
-      } else if (incrementVisit) {
-        phones[clean].visits = Number(phones[clean].visits || 1) + 1;
-        phones[clean].cardCode = currentCode;
-      }
-      writeJson(LOCAL_PHONES_KEY, phones);
-      persistState();
-      checkCustomerType(clean);
-      return isNew;
-    }
-
-    async function syncCardToCloud(stamps) {
-      if (!sb) return;
+    async function ensureSession() {
+      localStorage.setItem("cashier_card_code", cardCode);
+      localStorage.setItem("cashier_session_token", sessionToken);
       try {
-        await sb
-          .from("cards")
-          .upsert({ card_code: currentCode, stamps: Number(stamps) }, { onConflict: "card_code" });
+        await supabase
+          .from("scan_sessions")
+          .upsert({ session_token: sessionToken, card_code: cardCode }, { onConflict: "session_token" });
       } catch (_) {}
     }
 
     async function loadCardStamps() {
-      let stamps = getLocalCardStamps(currentCode);
+      try {
+        const { data } = await supabase
+          .from("cards")
+          .select("stamps")
+          .eq("card_code", cardCode)
+          .maybeSingle();
 
-      if (sb) {
+        if (data && typeof data.stamps === "number") {
+          stamps = data.stamps;
+          renderStamps();
+        }
+      } catch (_) {}
+    }
+
+    async function saveCardStamps(nextValue) {
+      stamps = Math.max(0, Math.min(5, Number(nextValue) || 0));
+      renderStamps();
+      try {
+        const { error } = await supabase
+          .from("cards")
+          .upsert({ card_code: cardCode, stamps }, { onConflict: "card_code" });
+        if (error) {
+          setStatus("خطأ حفظ: " + error.message);
+          return false;
+        }
+        return true;
+      } catch (e) {
+        setStatus("خطأ اتصال: " + (e?.message || e));
+        return false;
+      }
+    }
+
+    function openActionsScreen() {
+      qrScreen.classList.add("hidden");
+      actionsScreen.classList.remove("hidden");
+      loadCardStamps();
+      setStatus("تم التحويل للخيارات");
+    }
+
+    function openQRScreen() {
+      actionsScreen.classList.add("hidden");
+      qrScreen.classList.remove("hidden");
+      renderQR();
+      setStatus("بانتظار المسح...");
+    }
+
+    async function watchSessionClaimed() {
+      clearInterval(pollTimer);
+      pollTimer = setInterval(async () => {
+        if (actionsScreen && !actionsScreen.classList.contains("hidden")) return;
         try {
-          const { data, error } = await sb
-            .from("cards")
-            .select("stamps")
-            .eq("card_code", currentCode)
+          const { data } = await supabase
+            .from("scan_sessions")
+            .select("card_code, claimed_at")
+            .eq("session_token", sessionToken)
             .maybeSingle();
-          if (!error && data && typeof data.stamps === "number") {
-            stamps = Number(data.stamps);
-            saveLocalCard(currentCode, stamps, currentPhone);
+
+          if (data?.claimed_at) {
+            if (data.card_code) cardCode = data.card_code;
+            clearInterval(pollTimer);
+            openActionsScreen();
           }
         } catch (_) {}
-      }
-
-      currentStamps = Math.max(0, Math.min(5, stamps));
-      stampsLabel.textContent = `الأختام: ${currentStamps} / 5`;
+      }, 2000);
     }
 
-    function showManage() {
-      qrView.classList.add("hidden");
-      manageView.classList.remove("hidden");
-      phoneInput.value = currentPhone;
-      checkCustomerType(currentPhone);
-      loadCardStamps();
-      setStatus("تم التحويل لخيارات الزبون: " + currentCode);
-    }
-
-    function showQR() {
-      manageView.classList.add("hidden");
-      qrView.classList.remove("hidden");
+    async function startNewSession() {
+      cardCode = makeCardCode();
+      sessionToken = makeToken();
+      stamps = 0;
+      renderStamps();
       renderQR();
-      setStatus("جاهز لمسح الـ QR");
+      await ensureSession();
+      await saveCardStamps(0);
+      openQRScreen();
+      watchSessionClaimed();
     }
 
-    async function generateNewCode() {
-      const rand = Math.floor(100 + Math.random() * 900);
-      currentCode = `YAS-${rand}`;
-      currentToken = makeToken();
-      currentStamps = 0;
-      saveLocalCard(currentCode, 0, currentPhone);
-      persistState();
-      renderQR();
-      stampsLabel.textContent = "الأختام: 0 / 5";
-      await syncCardToCloud(0);
-      showQR();
-      setStatus("تم توليد كود جديد: " + currentCode);
-    }
+    simulateScanBtn.addEventListener("click", openActionsScreen);
+    newCodeBtn.addEventListener("click", startNewSession);
 
-    document.getElementById("newCodeBtn").addEventListener("click", generateNewCode);
-    document.getElementById("manageNewCodeBtn").addEventListener("click", generateNewCode);
-    document.getElementById("openManageBtn").addEventListener("click", showManage);
-    document.getElementById("backQrBtn").addEventListener("click", showQR);
-
-    document.getElementById("checkPhoneBtn").addEventListener("click", () => {
-      const clean = normalizePhone(phoneInput.value);
-      if (!clean) {
-        setStatus("اكتب رقم الزبون أولاً");
-        return;
-      }
-      const phones = readJson(LOCAL_PHONES_KEY, {});
-      const isNew = !phones[clean];
-      registerCustomerPhone(clean, false);
-      if (isNew) {
-        setStatus(`رقم جديد لأول مرة: ${clean} — تم تسجيله`);
-      } else {
-        const linkedCode = phones[clean].cardCode;
-        if (linkedCode && linkedCode !== currentCode) {
-          currentCode = linkedCode;
-          persistState();
-          loadCardStamps();
-        }
-        setStatus(`زبون موجود مسبقاً: ${clean}`);
-      }
+    addStampBtn.addEventListener("click", async () => {
+      addStampBtn.disabled = true;
+      const next = Math.min(5, stamps + 1);
+      const ok = await saveCardStamps(next);
+      if (ok) setStatus(next === 5 ? "اكتملت الأختام (5/5)" : "تمت إضافة ختم (+1)");
+      addStampBtn.disabled = false;
     });
 
-    document.getElementById("addBtn").addEventListener("click", async () => {
-      const clean = normalizePhone(phoneInput.value) || currentPhone;
-      if (clean) {
-        registerCustomerPhone(clean, true);
-      }
-      currentStamps = Math.min(5, currentStamps + 1);
-      saveLocalCard(currentCode, currentStamps, currentPhone);
-      stampsLabel.textContent = `الأختام: ${currentStamps} / 5`;
-      await syncCardToCloud(currentStamps);
-      setStatus(currentStamps === 5 ? "اكتملت الأختام (5/5)!" : "تمت إضافة ختم (+1)");
+    resetStampBtn.addEventListener("click", async () => {
+      resetStampBtn.disabled = true;
+      const ok = await saveCardStamps(0);
+      if (ok) setStatus("تم التصفير");
+      resetStampBtn.disabled = false;
     });
 
-    document.getElementById("resetBtn").addEventListener("click", async () => {
-      currentStamps = 0;
-      saveLocalCard(currentCode, 0, currentPhone);
-      stampsLabel.textContent = "الأختام: 0 / 5";
-      await syncCardToCloud(0);
-      setStatus("تم تصفير البطاقة");
+    backCodeBtn.addEventListener("click", async () => {
+      await startNewSession();
     });
 
-    persistState();
     renderQR();
-    loadCardStamps();
-
-    const shouldOpenManage =
-      params.get("manage") === "1" ||
-      params.get("scanned") === "1" ||
-      Boolean(params.get("phone"));
-
-    if (shouldOpenManage) {
-      showManage();
-    } else {
-      showQR();
-    }
+    renderStamps();
+    await ensureSession();
+    await loadCardStamps();
+    watchSessionClaimed();
   </script>
 </body>
 </html>
