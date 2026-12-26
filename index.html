@@ -6,18 +6,18 @@
   <title>كرت ولاء الياسمينة</title>
   <style>
     :root {
-      --bg: #faf4ec;
-      --bg-grad: radial-gradient(circle at top, #fffdf9 0%, #f5eadc 55%, #ead6c0 100%);
-      --card-grad: linear-gradient(168deg, #fffefb 0%, #fbf3e7 54%, #f2e1cc 100%);
-      --ink: #2a1515;
-      --muted: #75544c;
-      --accent: #8f2430;
-      --accent-dark: #5c1119;
-      --gold: #d4a04a;
-      --gold-soft: #fdf2dc;
-      --border: #e6cdb2;
-      --ok: #15803d;
-      --ok-bg: #e8f8ee;
+      --bg: #f6efe6;
+      --bg-grad: radial-gradient(circle at top, #fcf8f3 0%, #f3e7d8 56%, #e4d0b9 100%);
+      --card-grad: linear-gradient(168deg, #fffdfa 0%, #f8f0e4 55%, #ead8c3 100%);
+      --ink: #3b231a;
+      --muted: #7a5c4e;
+      --accent: #6e1d2b;
+      --accent-dark: #451019;
+      --gold: #a4764b;
+      --gold-soft: #f5eadc;
+      --border: #d9c1a7;
+      --ok: #2e7d5b;
+      --ok-bg: #e7f4ed;
       --progress: 0%;
     }
 
@@ -67,13 +67,13 @@
       flex-direction: column;
       justify-content: space-between;
       background:
-        radial-gradient(circle at 90% 8%, rgba(212, 160, 74, 0.22), transparent 42%),
-        radial-gradient(circle at 10% 92%, rgba(185, 28, 28, 0.11), transparent 48%),
+        radial-gradient(circle at 90% 8%, rgba(164, 118, 75, 0.2), transparent 42%),
+        radial-gradient(circle at 10% 92%, rgba(110, 29, 43, 0.12), transparent 48%),
         var(--card-grad);
       border: 1.5px solid var(--border);
       border-radius: 30px;
       padding: 30px 22px 26px;
-      box-shadow: 0 24px 54px rgba(92, 17, 25, 0.14);
+      box-shadow: 0 24px 54px rgba(59, 35, 26, 0.16);
       overflow: hidden;
     }
 
@@ -82,7 +82,7 @@
       position: absolute;
       inset: 0 0 auto 0;
       height: 7px;
-      background: linear-gradient(90deg, var(--gold), #e06d3b, #c92a2a, var(--accent-dark), var(--gold));
+      background: linear-gradient(90deg, var(--gold), #8c583a, var(--accent), var(--accent-dark), var(--gold));
     }
 
     .card.shake {
@@ -106,8 +106,8 @@
       font-size: 11px;
       font-weight: 800;
       color: var(--accent);
-      background: rgba(212, 160, 74, 0.18);
-      border: 1px solid rgba(212, 160, 74, 0.45);
+      background: rgba(110, 29, 43, 0.11);
+      border: 1px solid rgba(110, 29, 43, 0.28);
       padding: 4px 12px;
       border-radius: 999px;
       margin-bottom: 6px;
@@ -126,7 +126,7 @@
       font-size: 26px;
       font-weight: 900;
       letter-spacing: 0.4px;
-      background: linear-gradient(90deg, var(--gold) 0%, #c94a28 45%, #a81c28 100%);
+      background: linear-gradient(90deg, var(--gold) 0%, #7a4b34 45%, var(--accent) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -145,7 +145,7 @@
       padding: 13px 14px;
       border-radius: 14px;
       border: 1px solid var(--border);
-      background: #ffffff;
+      background: #fffdf9;
       color: var(--ink);
       font-size: 16px;
       outline: none;
@@ -153,8 +153,8 @@
     }
 
     input:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(212, 160, 74, 0.24);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(110, 29, 43, 0.16);
     }
 
     button {
@@ -162,7 +162,7 @@
       border-radius: 14px;
       padding: 13px 18px;
       background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #fff;
+      color: #fff9f4;
       font-weight: 700;
       font-size: 15px;
       cursor: pointer;
@@ -182,7 +182,7 @@
       padding: 13px 16px;
       border-radius: 18px;
       background: var(--gold-soft);
-      border: 1px solid rgba(212, 160, 74, 0.5);
+      border: 1px solid rgba(110, 29, 43, 0.2);
     }
 
     .meta-top {
@@ -201,7 +201,7 @@
       width: 100%;
       height: 7px;
       border-radius: 999px;
-      background: rgba(92, 17, 25, 0.1);
+      background: rgba(59, 35, 26, 0.12);
       overflow: hidden;
     }
 
@@ -209,7 +209,7 @@
       width: var(--progress);
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #d4a04a, #e06d3b, #d62828, #8f0d19);
+      background: linear-gradient(90deg, var(--gold), #8c583a, var(--accent), var(--accent-dark));
       transition: width 0.35s ease;
     }
 
@@ -231,27 +231,28 @@
       width: 78px;
       height: 78px;
       border-radius: 50%;
-      border: 2.5px dashed var(--ring-border, #d7b89c);
+      border: 2.5px dashed var(--ring-border, #cbb7a3);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
       font-size: 22px;
       color: var(--muted);
-      background: #fffcf7;
+      background: #fcf8f3;
       transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.25s ease;
     }
 
-    .dot[data-step="1"] { --ring-border: #dfb36b; --fill-grad: radial-gradient(circle at 30% 25%, #eab65d, #b57724); --ring-color: rgba(212, 160, 74, 0.75); }
-    .dot[data-step="2"] { --ring-border: #dc8c56; --fill-grad: radial-gradient(circle at 30% 25%, #e68245, #a8471d); --ring-color: rgba(224, 109, 59, 0.78); }
-    .dot[data-step="3"] { --ring-border: #d96452; --fill-grad: radial-gradient(circle at 30% 25%, #df5244, #962224); --ring-color: rgba(214, 40, 40, 0.8); }
-    .dot[data-step="4"] { --ring-border: #cf343d; --fill-grad: radial-gradient(circle at 30% 25%, #d62828, #7d111b); --ring-color: rgba(185, 28, 28, 0.85); }
-    .dot[data-step="5"] { --ring-border: #b91c1c; --fill-grad: radial-gradient(circle at 30% 25%, #ef233c, #59060e); --ring-color: rgba(239, 35, 60, 0.92); }
+    /* تدرج كل دائرة من 1 إلى 5 بألوان البني والعنابي */
+    .dot[data-step="1"] { --ring-border: #b88c63; --fill-grad: radial-gradient(circle at 30% 25%, #c59b72, #855a3b); --ring-color: rgba(164, 118, 75, 0.65); }
+    .dot[data-step="2"] { --ring-border: #9f6d4c; --fill-grad: radial-gradient(circle at 30% 25%, #ad7956, #6b422a); --ring-color: rgba(138, 88, 58, 0.7); }
+    .dot[data-step="3"] { --ring-border: #8c484a; --fill-grad: radial-gradient(circle at 30% 25%, #9d5153, #5b222a); --ring-color: rgba(122, 46, 56, 0.74); }
+    .dot[data-step="4"] { --ring-border: #7a2835; --fill-grad: radial-gradient(circle at 30% 25%, #8a2c3b, #4c131d); --ring-color: rgba(110, 29, 43, 0.8); }
+    .dot[data-step="5"] { --ring-border: #6e1d2b; --fill-grad: radial-gradient(circle at 30% 25%, #8b2638, #3b0b13); --ring-color: rgba(110, 29, 43, 0.88); }
 
     .dot.filled {
-      border: 2.5px solid #fff3d6;
+      border: 2.5px solid #f6efe6;
       background: var(--fill-grad);
-      color: #fffdf7;
+      color: #fff9f4;
       box-shadow: 0 9px 20px var(--ring-color);
     }
 
@@ -269,7 +270,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.32);
+      box-shadow: 0 2px 6px rgba(46, 125, 91, 0.32);
     }
 
     .dot.ink-hit {
@@ -288,7 +289,7 @@
       position: absolute;
       inset: -8px;
       border-radius: 50%;
-      border: 3px solid var(--ring-color, rgba(185, 28, 28, 0.8));
+      border: 3px solid var(--ring-color, rgba(110, 29, 43, 0.8));
       animation: inkRing 0.65s ease-out forwards;
       pointer-events: none;
     }
@@ -309,7 +310,7 @@
       opacity: 0;
       will-change: transform, opacity;
       transform: translate3d(var(--start-x, 50vw), var(--start-y, -140px), 0) translate(-50%, -50%) scale(2.3) rotate(-18deg);
-      filter: drop-shadow(0 18px 22px rgba(92, 17, 25, 0.32));
+      filter: drop-shadow(0 18px 22px rgba(59, 35, 26, 0.32));
     }
 
     .stamper-overlay.active {
@@ -334,7 +335,7 @@
 
     .msg {
       text-align: center;
-      background: #fffaf3;
+      background: #fcf8f3;
       border: 1px solid var(--border);
       padding: 15px 16px;
       border-radius: 18px;
@@ -345,7 +346,7 @@
 
     .msg.ok {
       background: var(--ok-bg);
-      border-color: rgba(21, 128, 61, 0.28);
+      border-color: rgba(46, 125, 91, 0.3);
       color: var(--ok);
     }
 
@@ -354,11 +355,11 @@
       text-align: center;
       font-size: 13px;
       font-weight: 800;
-      color: #fff;
-      background: linear-gradient(135deg, #c92a2a, #5c1119);
+      color: #fff9f4;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
       padding: 9px 14px;
       border-radius: 14px;
-      box-shadow: 0 8px 18px rgba(185, 28, 28, 0.25);
+      box-shadow: 0 8px 18px rgba(110, 29, 43, 0.25);
     }
 
     .actions {
@@ -395,27 +396,27 @@
     .celebration-banner.show { opacity: 1; }
 
     .celebration-text {
-      color: #15803d;
-      background: rgba(255, 255, 255, 0.98);
-      border: 3.5px solid #22c55e;
+      color: var(--ok);
+      background: rgba(252, 248, 243, 0.98);
+      border: 3.5px solid var(--ok);
       padding: 24px 48px;
       border-radius: 34px;
       font-size: 66px;
       font-weight: 900;
-      box-shadow: 0 26px 66px rgba(21, 128, 61, 0.28);
+      box-shadow: 0 26px 66px rgba(46, 125, 91, 0.28);
       transform: rotate(-9deg) scale(0.5);
     }
 
     .celebration-sub {
-      color: #fff;
-      background: linear-gradient(135deg, #c92a2a, var(--gold));
-      border: 2px solid #fffdf7;
+      color: #fff9f4;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      border: 2px solid #fcf8f3;
       padding: 9px 22px;
       border-radius: 999px;
       font-size: 16px;
       font-weight: 800;
       transform: rotate(-4deg);
-      box-shadow: 0 12px 26px rgba(92, 17, 25, 0.28);
+      box-shadow: 0 12px 26px rgba(59, 35, 26, 0.28);
     }
 
     .celebration-banner.show .celebration-text {
@@ -429,8 +430,8 @@
     }
 
     @keyframes bannerGlow {
-      from { box-shadow: 0 20px 48px rgba(21, 128, 61, 0.24); }
-      to { box-shadow: 0 28px 68px rgba(34, 197, 94, 0.42); }
+      from { box-shadow: 0 20px 48px rgba(46, 125, 91, 0.24); }
+      to { box-shadow: 0 28px 68px rgba(46, 125, 91, 0.42); }
     }
 
     .confetti-layer {
@@ -479,16 +480,16 @@
   </div>
 
   <svg class="stamper-overlay" id="stamperOverlay" viewBox="0 0 120 140" aria-hidden="true">
-    <ellipse cx="60" cy="116" rx="44" ry="16" fill="#5c1119" stroke="#d4a04a" stroke-width="5"/>
-    <ellipse cx="60" cy="111" rx="44" ry="16" fill="#b91c1c" stroke="#f3cf87" stroke-width="4"/>
-    <ellipse cx="60" cy="111" rx="33" ry="11" fill="none" stroke="#fff3d6" stroke-width="2" stroke-dasharray="4 3"/>
+    <ellipse cx="60" cy="116" rx="44" ry="16" fill="#3b231a" stroke="#a4764b" stroke-width="5"/>
+    <ellipse cx="60" cy="111" rx="44" ry="16" fill="#6e1d2b" stroke="#dfc3a2" stroke-width="4"/>
+    <ellipse cx="60" cy="111" rx="33" ry="11" fill="none" stroke="#f6efe6" stroke-width="2" stroke-dasharray="4 3"/>
     <rect x="46" y="42" width="28" height="68" rx="8" fill="url(#royalGold)"/>
-    <circle cx="60" cy="34" r="24" fill="#420a10" stroke="#d4a04a" stroke-width="3"/>
+    <circle cx="60" cy="34" r="24" fill="#2f1a14" stroke="#a4764b" stroke-width="3"/>
     <defs>
       <linearGradient id="royalGold" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#a87526"/>
-        <stop offset="45%" stop-color="#f8e1a6"/>
-        <stop offset="100%" stop-color="#8a5d1b"/>
+        <stop offset="0%" stop-color="#7a5233"/>
+        <stop offset="45%" stop-color="#e8d0b3"/>
+        <stop offset="100%" stop-color="#5d3d26"/>
       </linearGradient>
     </defs>
   </svg>
@@ -530,4 +531,337 @@
   </div>
 
   <script type="module">
-    import { createClient } from
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    const SUPABASE_URL = "https://httszgngnwzqkqwmnpsj.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_ujGXwQmUkeCMeAiqzkPtKQ_m2m7u_4T";
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const params = new URLSearchParams(location.search);
+    const sessionToken = (params.get("s") || "").trim();
+
+    const cardBox = document.getElementById("cardBox");
+    const phoneBox = document.getElementById("phoneBox");
+    const phoneInput = document.getElementById("phoneInput");
+    const savePhoneBtn = document.getElementById("savePhoneBtn");
+    const changePhoneBtn = document.getElementById("changePhoneBtn");
+    const cardLabel = document.getElementById("cardLabel");
+    const countLabel = document.getElementById("countLabel");
+    const progressFill = document.getElementById("progressFill");
+    const stampsGrid = document.getElementById("stampsGrid");
+    const msgEl = document.getElementById("msg");
+    const redeemPill = document.getElementById("redeemPill");
+    const confettiLayer = document.getElementById("confettiLayer");
+    const celebrationBanner = document.getElementById("celebrationBanner");
+    const celebrationText = document.getElementById("celebrationText");
+    const stamperOverlay = document.getElementById("stamperOverlay");
+
+    let displayedStamps = 0;
+    let channel = null;
+    let celebrationTimer = null;
+    let confettiTimers = [];
+    let stampQueue = [];
+    let isAnimatingStamp = false;
+
+    const cleanPhone = (v) => (v || "").replace(/[^0-9]/g, "");
+
+    const stampMessages = {
+      0: "جاهز لجمع الأختام — انتظر الكاشير لإضافة أول ختم.",
+      1: "أول ختم انحط",
+      2: "أهلاً بزيارتك الثانية",
+      3: "قربت قربت المفاجأة",
+      4: "قربت!! ضايل ختم واحد",
+      5: "مبروك!! اكتملت الأختام — استلم جائزتك من الكاشير."
+    };
+
+    function setMsg(text, ok = false) {
+      msgEl.textContent = text;
+      msgEl.className = ok ? "msg ok" : "msg";
+    }
+
+    function setProgress(n) {
+      const pct = Math.max(0, Math.min(100, (Number(n) || 0) * 20));
+      progressFill.style.setProperty("--progress", `${pct}%`);
+      redeemPill.classList.toggle("hidden", Number(n) < 5);
+    }
+
+    function triggerHaptic(pattern = [90, 50, 120]) {
+      try {
+        if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+          navigator.vibrate(pattern);
+        }
+      } catch (_) {}
+    }
+
+    function triggerImpactShake(isFinal = false) {
+      cardBox.classList.remove("shake");
+      document.body.classList.remove("screen-shake");
+      void cardBox.offsetWidth;
+      cardBox.classList.add("shake");
+      if (isFinal) document.body.classList.add("screen-shake");
+      setTimeout(() => document.body.classList.remove("screen-shake"), 480);
+    }
+
+    function spawnRainDropBatch(pieces = 18, emojis = 12) {
+      const colors = ["#2e7d5b", "#a4764b", "#8c583a", "#6e1d2b", "#3b231a", "#c59b72"];
+      const emojiSet = ["🎉", "🎊", "✨", "🌟", "🥳", "🍬", "🎁", "🎈", "💫"];
+
+      for (let i = 0; i < pieces; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.background = colors[i % colors.length];
+        piece.style.setProperty("--dur", `${1.5 + Math.random() * 0.9}s`);
+        piece.style.setProperty("--delay", `${Math.random() * 0.35}s`);
+        piece.style.setProperty("--drift", `${(Math.random() - 0.5) * 160}px`);
+        confettiLayer.appendChild(piece);
+      }
+
+      for (let i = 0; i < emojis; i++) {
+        const em = document.createElement("span");
+        em.className = "confetti-emoji";
+        em.textContent = emojiSet[i % emojiSet.length];
+        em.style.left = `${Math.random() * 100}%`;
+        em.style.setProperty("--size", `${26 + Math.random() * 18}px`);
+        em.style.setProperty("--dur", `${1.6 + Math.random() * 0.95}s`);
+        em.style.setProperty("--delay", `${Math.random() * 0.4}s`);
+        em.style.setProperty("--drift", `${(Math.random() - 0.5) * 180}px`);
+        confettiLayer.appendChild(em);
+      }
+    }
+
+    function triggerFifthStampCelebration(label = "مبروك!!") {
+      celebrationText.textContent = label;
+      celebrationBanner.classList.add("show");
+
+      clearTimeout(celebrationTimer);
+      confettiTimers.forEach((id) => clearTimeout(id));
+      confettiTimers = [];
+      confettiLayer.innerHTML = "";
+
+      celebrationTimer = setTimeout(() => {
+        celebrationBanner.classList.remove("show");
+      }, 3500);
+
+      const waveDelays = [0, 550, 1150, 1750, 2350];
+      waveDelays.forEach((delay, idx) => {
+        const timerId = setTimeout(() => {
+          spawnRainDropBatch(idx === 0 ? 22 : 16, idx === 0 ? 14 : 11);
+        }, delay);
+        confettiTimers.push(timerId);
+      });
+
+      const cleanupId = setTimeout(() => {
+        confettiLayer.innerHTML = "";
+      }, 4800);
+      confettiTimers.push(cleanupId);
+    }
+
+    function buildDots(filledCount, pendingIndex = null) {
+      const n = Math.max(0, Math.min(5, Number(filledCount) || 0));
+      countLabel.textContent = `${n} / 5 أختام`;
+      setProgress(n);
+      stampsGrid.innerHTML = "";
+
+      const row1 = document.createElement("div");
+      row1.className = "stamps-row";
+      const row2 = document.createElement("div");
+      row2.className = "stamps-row";
+
+      let targetDot = null;
+      for (let i = 1; i <= 5; i++) {
+        const el = document.createElement("div");
+        const isFilled = i <= n;
+        el.dataset.step = String(i);
+        el.className = isFilled ? "dot filled" : "dot";
+        el.textContent = i;
+        if (i === pendingIndex) targetDot = el;
+        if (i <= 3) row1.appendChild(el);
+        else row2.appendChild(el);
+      }
+
+      stampsGrid.appendChild(row1);
+      stampsGrid.appendChild(row2);
+      return targetDot;
+    }
+
+    function pressStampStep(nextStamp) {
+      const isFinal = nextStamp === 5;
+      const targetDot = buildDots(nextStamp - 1, nextStamp);
+
+      const rect = targetDot.getBoundingClientRect();
+      const targetX = rect.left + rect.width / 2;
+      const targetY = rect.top + rect.height / 2;
+      const startX = window.innerWidth / 2 + (targetX - window.innerWidth / 2) * 0.32;
+      const startY = -135;
+
+      stamperOverlay.style.setProperty("--start-x", `${startX}px`);
+      stamperOverlay.style.setProperty("--start-y", `${startY}px`);
+      stamperOverlay.style.setProperty("--target-x", `${targetX}px`);
+      stamperOverlay.style.setProperty("--target-y", `${targetY}px`);
+
+      stamperOverlay.classList.remove("active");
+      void stamperOverlay.offsetWidth;
+      stamperOverlay.classList.add("active");
+
+      setTimeout(() => {
+        targetDot.classList.add("filled");
+        targetDot.classList.remove("ink-hit");
+        void targetDot.offsetWidth;
+        targetDot.classList.add("ink-hit");
+        countLabel.textContent = `${nextStamp} / 5 أختام`;
+        setProgress(nextStamp);
+        setMsg(stampMessages[nextStamp] || stampMessages[0], true);
+        triggerImpactShake(isFinal);
+        triggerHaptic(isFinal ? [160, 80, 180, 80, 160] : [90, 45, 110]);
+
+        if (isFinal) {
+          setTimeout(() => triggerFifthStampCelebration("مبروك!!"), 180);
+        }
+      }, 360);
+
+      setTimeout(() => {
+        displayedStamps = nextStamp;
+        isAnimatingStamp = false;
+        processStampQueue();
+      }, isFinal ? 950 : 620);
+    }
+
+    function processStampQueue() {
+      if (isAnimatingStamp || stampQueue.length === 0) return;
+      isAnimatingStamp = true;
+      const nextStamp = stampQueue.shift();
+      pressStampStep(nextStamp);
+    }
+
+    function syncStamps(targetStamps, animate = false) {
+      const target = Math.max(0, Math.min(5, Number(targetStamps) || 0));
+
+      if (!animate) {
+        stampQueue = [];
+        isAnimatingStamp = false;
+        displayedStamps = target;
+        buildDots(target);
+        setMsg(stampMessages[target] || stampMessages[0], target > 0);
+        return;
+      }
+
+      if (target > displayedStamps) {
+        const lastQueued = stampQueue.length ? stampQueue[stampQueue.length - 1] : displayedStamps;
+        for (let s = lastQueued + 1; s <= target; s++) {
+          stampQueue.push(s);
+        }
+        processStampQueue();
+      } else if (target === 0 && displayedStamps > 0) {
+        stampQueue = [];
+        isAnimatingStamp = false;
+        displayedStamps = 0;
+        buildDots(0);
+        setMsg("تم صرف الجائزة وتصفير البطاقة. أهلاً بك!", true);
+      }
+    }
+
+    async function subscribeCard(code) {
+      if (channel) await supabase.removeChannel(channel);
+      cardLabel.textContent = `البطاقة: ${code}`;
+
+      const { data } = await supabase
+        .from("cards")
+        .select("stamps")
+        .eq("card_code", code)
+        .maybeSingle();
+
+      if (data) {
+        syncStamps(data.stamps, false);
+      }
+
+      channel = supabase
+        .channel(`card-${code}`)
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "cards", filter: `card_code=eq.${code}` },
+          (payload) => {
+            const nextStamps = Number(payload.new?.stamps ?? 0);
+            syncStamps(nextStamps, true);
+          }
+        )
+        .subscribe();
+    }
+
+    async function claim(phone = null, isAuto = false) {
+      const normalized = phone ? cleanPhone(phone) : null;
+
+      if (!sessionToken) {
+        setMsg("افتح البطاقة عبر مسح QR من تليفون المحل.");
+        const savedCode = localStorage.getItem("yas_card_code");
+        if (savedCode) {
+          changePhoneBtn.classList.remove("hidden");
+          await subscribeCard(savedCode);
+        }
+        return;
+      }
+
+      const { data, error } = await supabase.rpc("claim_scan_session", {
+        p_session_token: sessionToken,
+        p_phone: normalized
+      });
+
+      if (error) {
+        if (isAuto && localStorage.getItem("yas_phone")) {
+          phoneBox.classList.remove("hidden");
+          changePhoneBtn.classList.remove("hidden");
+          setMsg("تعذر الربط التلقائي بالرقم المحفوظ، أدخل رقمك أو غيّره.");
+          return;
+        }
+        setMsg("خطأ: " + error.message);
+        return;
+      }
+
+      const row = Array.isArray(data) ? data[0] : data;
+      if (row?.card_code) {
+        localStorage.setItem("yas_card_code", row.card_code);
+        if (row.phone || normalized) {
+          localStorage.setItem("yas_phone", cleanPhone(row.phone || normalized));
+        }
+        phoneBox.classList.add("hidden");
+        changePhoneBtn.classList.remove("hidden");
+        setMsg(
+          row.is_new_customer
+            ? "تم ربط بطاقتك! انتظر الكاشير لإضافة الختم."
+            : "أهلاً بعودتك! تم التعرف على بطاقتك تلقائياً.",
+          true
+        );
+        await subscribeCard(row.card_code);
+      } else {
+        phoneBox.classList.remove("hidden");
+        setMsg("أول مرة تزورنا؟ أدخل رقم هاتفك لربط بطاقتك مرة واحدة.");
+      }
+    }
+
+    savePhoneBtn.addEventListener("click", async () => {
+      const p = cleanPhone(phoneInput.value);
+      if (!p) return;
+      savePhoneBtn.disabled = true;
+      await claim(p, false);
+      savePhoneBtn.disabled = false;
+    });
+
+    changePhoneBtn.addEventListener("click", () => {
+      localStorage.removeItem("yas_phone");
+      localStorage.removeItem("yas_card_code");
+      phoneInput.value = "";
+      phoneBox.classList.remove("hidden");
+      changePhoneBtn.classList.add("hidden");
+      setMsg("أدخل رقم الهاتف الجديد لربطه بالبطاقة.");
+    });
+
+    syncStamps(0, false);
+    const savedPhone = cleanPhone(localStorage.getItem("yas_phone"));
+    if (sessionToken && savedPhone) {
+      await claim(savedPhone, true);
+    } else {
+      await claim(null, false);
+    }
+  </script>
+</body>
+</html>
