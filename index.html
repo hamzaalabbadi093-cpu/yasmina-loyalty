@@ -6,18 +6,18 @@
   <title>كرت ولاء الياسمينة</title>
   <style>
     :root {
-      --bg: #f2f8fa;
-      --bg-grad: radial-gradient(circle at top, #fbfeff 0%, #e6f3f8 52%, #d4eaf2 100%);
-      --card-grad: linear-gradient(165deg, #ffffff 0%, #f6fcfe 55%, #e7f4f8 100%);
-      --ink: #16303d;
-      --muted: #4f7282;
-      --accent: #1d5f7a;
-      --accent-dark: #124154;
-      --gold: #e06d53;
-      --gold-soft: #fff1ed;
-      --border: #c5e0ea;
-      --ok: #15803d;
-      --ok-bg: #e8f8ee;
+      --bg: #f6efe6;
+      --bg-grad: radial-gradient(circle at top, #fcf8f3 0%, #f3e7d8 52%, #e6d3bd 100%);
+      --card-grad: linear-gradient(165deg, #fffdfa 0%, #f9f1e7 55%, #efe0ce 100%);
+      --ink: #3b231a;
+      --muted: #7a5c4e;
+      --accent: #6e1d2b;
+      --accent-dark: #451019;
+      --gold: #a4764b;
+      --gold-soft: #f5eadc;
+      --border: #d9c1a7;
+      --ok: #2e7d5b;
+      --ok-bg: #e7f4ed;
     }
 
     * { box-sizing: border-box; }
@@ -66,13 +66,13 @@
       flex-direction: column;
       justify-content: space-between;
       background:
-        radial-gradient(circle at 88% 10%, rgba(224, 109, 83, 0.16), transparent 44%),
-        radial-gradient(circle at 12% 90%, rgba(29, 95, 122, 0.13), transparent 48%),
+        radial-gradient(circle at 88% 10%, rgba(164, 118, 75, 0.18), transparent 44%),
+        radial-gradient(circle at 12% 90%, rgba(110, 29, 43, 0.14), transparent 48%),
         var(--card-grad);
       border: 1.5px solid var(--border);
       border-radius: 30px;
       padding: 30px 22px 26px;
-      box-shadow: 0 22px 50px rgba(29, 95, 122, 0.14);
+      box-shadow: 0 22px 50px rgba(59, 35, 26, 0.16);
       overflow: hidden;
     }
 
@@ -81,7 +81,7 @@
       position: absolute;
       inset: 0 0 auto 0;
       height: 7px;
-      background: linear-gradient(90deg, var(--accent), var(--gold), #3b96b8, var(--gold), var(--accent));
+      background: linear-gradient(90deg, var(--gold), #8c583a, var(--accent), var(--accent-dark), var(--gold));
     }
 
     .card.shake {
@@ -103,7 +103,7 @@
     h1 {
       margin: 6px 0 0;
       text-align: center;
-      color: var(--accent);
+      color: var(--accent-dark);
       font-size: 28px;
       letter-spacing: -0.3px;
     }
@@ -113,7 +113,7 @@
       font-size: 26px;
       font-weight: 900;
       letter-spacing: 0.4px;
-      background: linear-gradient(90deg, var(--accent) 0%, var(--gold) 55%, #247b9e 100%);
+      background: linear-gradient(90deg, var(--gold) 0%, #85463b 50%, var(--accent) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -132,7 +132,7 @@
       padding: 13px 14px;
       border-radius: 14px;
       border: 1px solid var(--border);
-      background: #ffffff;
+      background: #fffdf9;
       color: var(--ink);
       font-size: 16px;
       outline: none;
@@ -141,7 +141,7 @@
 
     input:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(29, 95, 122, 0.16);
+      box-shadow: 0 0 0 3px rgba(110, 29, 43, 0.16);
     }
 
     button {
@@ -149,7 +149,7 @@
       border-radius: 14px;
       padding: 13px 18px;
       background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #fff;
+      color: #fff9f4;
       font-weight: 700;
       font-size: 15px;
       cursor: pointer;
@@ -169,7 +169,7 @@
       padding: 14px 16px;
       border-radius: 18px;
       background: var(--gold-soft);
-      border: 1px solid rgba(224, 109, 83, 0.35);
+      border: 1px solid rgba(110, 29, 43, 0.22);
     }
 
     .meta strong {
@@ -196,22 +196,49 @@
       width: 78px;
       height: 78px;
       border-radius: 50%;
-      border: 2.5px dashed #9fc4d4;
+      border: 2.5px dashed var(--ring-border, #cbb7a3);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
       font-size: 22px;
       color: var(--muted);
-      background: #f7fcfe;
-      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.18s ease;
+      background: #fcf8f3;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.18s ease, box-shadow 0.25s ease;
+    }
+
+    /* تدرج كل ختم من بني كريمي إلى أحمر عنابي صارخ */
+    .dot[data-step="1"] {
+      --ring-border: #c29b72;
+      --fill-grad: radial-gradient(circle at 30% 25%, #c59b72, #855a3b);
+      --ring-color: rgba(164, 118, 75, 0.45);
+    }
+    .dot[data-step="2"] {
+      --ring-border: #b3735d;
+      --fill-grad: radial-gradient(circle at 30% 25%, #b86a56, #72362d);
+      --ring-color: rgba(168, 86, 68, 0.55);
+    }
+    .dot[data-step="3"] {
+      --ring-border: #a84846;
+      --fill-grad: radial-gradient(circle at 30% 25%, #b53f3e, #661c24);
+      --ring-color: rgba(176, 54, 52, 0.65);
+    }
+    .dot[data-step="4"] {
+      --ring-border: #9e262f;
+      --fill-grad: radial-gradient(circle at 30% 25%, #c42430, #57101b);
+      --ring-color: rgba(196, 36, 48, 0.78);
+    }
+    .dot[data-step="5"] {
+      --ring-border: #b81424;
+      --fill-grad: radial-gradient(circle at 30% 25%, #e6192e, #4a0712);
+      --ring-color: rgba(230, 25, 46, 0.92);
     }
 
     .dot.filled {
-      border: 2.5px solid var(--gold);
-      background: radial-gradient(circle at 30% 25%, #2b83a6, var(--accent-dark));
-      color: #fff6f2;
-      box-shadow: 0 8px 18px rgba(29, 95, 122, 0.24);
+      border: 2.5px solid #f6efe6;
+      background: var(--fill-grad);
+      color: #fff9f4;
+      box-shadow: 0 9px 20px var(--ring-color);
     }
 
     .dot.filled::after {
@@ -228,7 +255,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.3);
+      box-shadow: 0 2px 6px rgba(46, 125, 91, 0.32);
     }
 
     .dot.ink-hit {
@@ -247,7 +274,7 @@
       position: absolute;
       inset: -8px;
       border-radius: 50%;
-      border: 3px solid rgba(224, 109, 83, 0.72);
+      border: 3px solid var(--ring-color, rgba(196, 36, 48, 0.85));
       animation: inkRing 0.65s ease-out forwards;
       pointer-events: none;
     }
@@ -268,7 +295,7 @@
       opacity: 0;
       will-change: transform, opacity;
       transform: translate3d(var(--start-x, 50vw), var(--start-y, -140px), 0) translate(-50%, -50%) scale(2.3) rotate(-18deg);
-      filter: drop-shadow(0 18px 22px rgba(18, 65, 84, 0.28));
+      filter: drop-shadow(0 18px 22px rgba(59, 35, 26, 0.32));
     }
 
     .stamper-overlay.active {
@@ -293,7 +320,7 @@
 
     .msg {
       text-align: center;
-      background: #f5fbfd;
+      background: #fcf8f3;
       border: 1px solid var(--border);
       padding: 15px 16px;
       border-radius: 18px;
@@ -304,7 +331,7 @@
 
     .msg.ok {
       background: var(--ok-bg);
-      border-color: rgba(21, 128, 61, 0.28);
+      border-color: rgba(46, 125, 91, 0.3);
       color: var(--ok);
     }
 
@@ -342,27 +369,27 @@
     .celebration-banner.show { opacity: 1; }
 
     .celebration-text {
-      color: #15803d;
-      background: rgba(255, 255, 255, 0.98);
-      border: 3.5px solid #22c55e;
+      color: var(--accent-dark);
+      background: rgba(252, 248, 243, 0.98);
+      border: 3.5px solid var(--accent);
       padding: 24px 48px;
       border-radius: 34px;
       font-size: 66px;
       font-weight: 900;
-      box-shadow: 0 26px 66px rgba(21, 128, 61, 0.28);
+      box-shadow: 0 26px 66px rgba(110, 29, 43, 0.28);
       transform: rotate(-9deg) scale(0.5);
     }
 
     .celebration-sub {
-      color: #fff;
+      color: #fff9f4;
       background: linear-gradient(135deg, var(--accent), var(--gold));
-      border: 2px solid #ffffff;
+      border: 2px solid #fcf8f3;
       padding: 9px 22px;
       border-radius: 999px;
       font-size: 16px;
       font-weight: 800;
       transform: rotate(-4deg);
-      box-shadow: 0 12px 26px rgba(29, 95, 122, 0.24);
+      box-shadow: 0 12px 26px rgba(59, 35, 26, 0.28);
     }
 
     .celebration-banner.show .celebration-text {
@@ -376,8 +403,8 @@
     }
 
     @keyframes bannerGlow {
-      from { box-shadow: 0 20px 48px rgba(21, 128, 61, 0.24); }
-      to { box-shadow: 0 28px 68px rgba(34, 197, 94, 0.42); }
+      from { box-shadow: 0 20px 48px rgba(110, 29, 43, 0.24); }
+      to { box-shadow: 0 28px 68px rgba(184, 20, 36, 0.42); }
     }
 
     .confetti-layer {
@@ -426,16 +453,16 @@
   </div>
 
   <svg class="stamper-overlay" id="stamperOverlay" viewBox="0 0 120 140" aria-hidden="true">
-    <ellipse cx="60" cy="116" rx="44" ry="16" fill="#124154" stroke="#e06d53" stroke-width="5"/>
-    <ellipse cx="60" cy="111" rx="44" ry="16" fill="#1d5f7a" stroke="#f5a693" stroke-width="4"/>
-    <ellipse cx="60" cy="111" rx="33" ry="11" fill="none" stroke="#ffe4dc" stroke-width="2" stroke-dasharray="4 3"/>
-    <rect x="46" y="42" width="28" height="68" rx="8" fill="url(#coralGrad)"/>
-    <circle cx="60" cy="34" r="24" fill="#103646" stroke="#e06d53" stroke-width="3"/>
+    <ellipse cx="60" cy="116" rx="44" ry="16" fill="#3b231a" stroke="#a4764b" stroke-width="5"/>
+    <ellipse cx="60" cy="111" rx="44" ry="16" fill="#6e1d2b" stroke="#dfc3a2" stroke-width="4"/>
+    <ellipse cx="60" cy="111" rx="33" ry="11" fill="none" stroke="#f6efe6" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="46" y="42" width="28" height="68" rx="8" fill="url(#royalGold)"/>
+    <circle cx="60" cy="34" r="24" fill="#2f1a14" stroke="#a4764b" stroke-width="3"/>
     <defs>
-      <linearGradient id="coralGrad" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#b84d35"/>
-        <stop offset="45%" stop-color="#f7b3a1"/>
-        <stop offset="100%" stop-color="#9e3d28"/>
+      <linearGradient id="royalGold" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#7a5233"/>
+        <stop offset="45%" stop-color="#e8d0b3"/>
+        <stop offset="100%" stop-color="#5d3d26"/>
       </linearGradient>
     </defs>
   </svg>
@@ -535,7 +562,7 @@
     }
 
     function spawnRainDropBatch(pieces = 18, emojis = 12) {
-      const colors = ["#16a34a", "#e06d53", "#1d5f7a", "#22c55e", "#f59e0b", "#38bdf8", "#0ea5e9"];
+      const colors = ["#2e7d5b", "#a4764b", "#8c583a", "#6e1d2b", "#b81424", "#3b231a", "#c59b72"];
       const emojiSet = ["🎉", "🎊", "✨", "🌟", "🥳", "🍬", "🎁", "🎈", "💫"];
 
       for (let i = 0; i < pieces; i++) {
@@ -603,6 +630,7 @@
       for (let i = 1; i <= 5; i++) {
         const el = document.createElement("div");
         const isFilled = i <= n;
+        el.dataset.step = String(i);
         el.className = isFilled ? "dot filled" : "dot";
         el.textContent = i;
         if (i === pendingIndex) targetDot = el;
@@ -717,7 +745,6 @@
         )
         .subscribe();
 
-      // احتياط: قراءة تلقائية كل 3 ثواني في حال تأخر Realtime
       pollTimer = setInterval(async () => {
         try {
           const { data: latest } = await supabase
