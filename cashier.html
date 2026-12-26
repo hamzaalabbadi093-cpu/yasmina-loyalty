@@ -217,8 +217,10 @@
 
     let cardCode = localStorage.getItem("cashier_card_code") || makeCardCode();
     let sessionToken = localStorage.getItem("cashier_session_token") || makeToken();
+    let initialCardCode = cardCode;
     let stamps = 0;
     let pollTimer = null;
+    let openedOnce = false;
 
     function setStatus(text) {
       statusEl.textContent = text;
@@ -312,15 +314,19 @@
     }
 
     function openActionsScreen() {
+      if (openedOnce) return;
+      openedOnce = true;
       clearInterval(pollTimer);
       qrScreen.classList.add("hidden");
       actionsScreen.classList.remove("hidden");
+      manageCodeLabel.textContent = cardCode;
       pinInput.value = "";
       loadCardStamps();
       setStatus("تم فتح البطاقة — أدخل الرقم السري");
     }
 
     function openQRScreen() {
+      openedOnce = false;
       actionsScreen.classList.add("hidden");
       qrScreen.classList.remove("hidden");
       renderQR();
@@ -330,25 +336,31 @@
     function watchSessionClaimed() {
       clearInterval(pollTimer);
       pollTimer = setInterval(async () => {
-        if (!actionsScreen.classList.contains("hidden")) return;
+        if (openedOnce || !actionsScreen.classList.contains("hidden")) return;
         try {
           const { data } = await supabase
             .from("scan_sessions")
-            .select("card_code, claimed_at")
+            .select("*")
             .eq("session_token", sessionToken)
             .maybeSingle();
 
-          if (data?.claimed_at) {
+          if (!data) return;
+
+          const claimed = Boolean(data.claimed_at || data.claimed || data.phone);
+          const codeChanged = Boolean(data.card_code && data.card_code !== initialCardCode);
+
+          if (claimed || codeChanged) {
             if (data.card_code) cardCode = data.card_code;
             openActionsScreen();
           }
         } catch (_) {}
-      }, 1500);
+      }, 1000);
     }
 
     async function startNewSession() {
       newCodeBtn.disabled = true;
       cardCode = makeCardCode();
+      initialCardCode = cardCode;
       sessionToken = makeToken();
       stamps = 0;
       renderStamps();
