@@ -166,12 +166,11 @@
   </div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script type="module">
-    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
     const SUPABASE_URL = "https://httszgngnwzqkgwmnpsj.supabase.co";
     const SUPABASE_KEY = "sb_publishable_ujGXwQmUkeCMeAiqzkPtKQ_m2m7u_4T";
-    const sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
     const BASE_URL = "https://hamzaalabbadi093-cpu.github.io/yasmina-loyalty/";
 
@@ -207,47 +206,61 @@
 
       const target = document.getElementById("qrcode");
       target.innerHTML = "";
-      new QRCode(target, {
-        text: url,
-        width: 196,
-        height: 196,
-        colorDark: "#241b18",
-        colorLight: "#fcf8f3"
-      });
+
+      if (typeof QRCode === "function") {
+        new QRCode(target, {
+          text: url,
+          width: 196,
+          height: 196,
+          colorDark: "#241b18",
+          colorLight: "#fcf8f3"
+        });
+      } else {
+        setStatus("تعذر تحميل مكتبة QRCode");
+      }
     }
 
     async function fetchStamps() {
-      const { data, error } = await sb
-        .from("cards")
-        .select("card_code, stamps")
-        .eq("card_code", currentCode)
-        .maybeSingle();
-
-      if (error) {
-        setStatus("Error قراءة: " + error.message);
+      if (!sb) {
+        setStatus("مكتبة Supabase غير متاحة حالياً");
         return;
       }
-
-      if (!data) {
-        const ins = await sb
+      try {
+        const { data, error } = await sb
           .from("cards")
-          .insert({ card_code: currentCode, stamps: 0 })
-          .select("stamps")
-          .single();
+          .select("card_code, stamps")
+          .eq("card_code", currentCode)
+          .maybeSingle();
 
-        if (ins.error) {
-          setStatus("Error إنشاء بطاقة: " + ins.error.message);
+        if (error) {
+          setStatus("Error قراءة: " + error.message);
           return;
         }
-        currentStamps = Number(ins.data?.stamps ?? 0);
-      } else {
-        currentStamps = Number(data.stamps ?? 0);
-      }
 
-      stampsLabel.textContent = `الأختام: ${currentStamps} / 5`;
+        if (!data) {
+          const ins = await sb
+            .from("cards")
+            .insert({ card_code: currentCode, stamps: 0 })
+            .select("stamps")
+            .single();
+
+          if (ins.error) {
+            setStatus("Error إنشاء بطاقة: " + ins.error.message);
+            return;
+          }
+          currentStamps = Number(ins.data?.stamps ?? 0);
+        } else {
+          currentStamps = Number(data.stamps ?? 0);
+        }
+
+        stampsLabel.textContent = `الأختام: ${currentStamps} / 5`;
+      } catch (e) {
+        setStatus("Error اتصال: " + (e?.message || e));
+      }
     }
 
     async function createSessionIfSupported() {
+      if (!sb) return;
       try {
         await sb.from("scan_sessions").upsert(
           { session_token: currentToken, card_code: currentCode },
@@ -287,48 +300,56 @@
     document.getElementById("backQrBtn").addEventListener("click", showQR);
 
     document.getElementById("addBtn").addEventListener("click", async () => {
+      if (!sb) return setStatus("لا يوجد اتصال بـ Supabase");
       const addBtn = document.getElementById("addBtn");
       addBtn.disabled = true;
       const next = Math.min(5, currentStamps + 1);
 
-      const { data, error } = await sb
-        .from("cards")
-        .upsert({ card_code: currentCode, stamps: next }, { onConflict: "card_code" })
-        .select("stamps")
-        .single();
+      try {
+        const { data, error } = await sb
+          .from("cards")
+          .upsert({ card_code: currentCode, stamps: next }, { onConflict: "card_code" })
+          .select("stamps")
+          .single();
 
-      addBtn.disabled = false;
-
-      if (error) {
-        setStatus("Error (+1): " + error.message);
-        return;
+        if (error) {
+          setStatus("Error (+1): " + error.message);
+        } else {
+          currentStamps = Number(data.stamps ?? next);
+          stampsLabel.textContent = `الأختام: ${currentStamps} / 5`;
+          setStatus(currentStamps === 5 ? "اكتملت الأختام (5/5)!" : "تمت إضافة ختم (+1)");
+        }
+      } catch (e) {
+        setStatus("Error (+1): " + (e?.message || e));
+      } finally {
+        addBtn.disabled = false;
       }
-
-      currentStamps = Number(data.stamps ?? next);
-      stampsLabel.textContent = `الأختام: ${currentStamps} / 5`;
-      setStatus(currentStamps === 5 ? "اكتملت الأختام (5/5)!" : "تمت إضافة ختم (+1)");
     });
 
     document.getElementById("resetBtn").addEventListener("click", async () => {
+      if (!sb) return setStatus("لا يوجد اتصال بـ Supabase");
       const resetBtn = document.getElementById("resetBtn");
       resetBtn.disabled = true;
 
-      const { data, error } = await sb
-        .from("cards")
-        .upsert({ card_code: currentCode, stamps: 0 }, { onConflict: "card_code" })
-        .select("stamps")
-        .single();
+      try {
+        const { data, error } = await sb
+          .from("cards")
+          .upsert({ card_code: currentCode, stamps: 0 }, { onConflict: "card_code" })
+          .select("stamps")
+          .single();
 
-      resetBtn.disabled = false;
-
-      if (error) {
-        setStatus("Error (تصفير): " + error.message);
-        return;
+        if (error) {
+          setStatus("Error (تصفير): " + error.message);
+        } else {
+          currentStamps = Number(data.stamps ?? 0);
+          stampsLabel.textContent = `الأختام: ${currentStamps} / 5`;
+          setStatus("تم تصفير البطاقة");
+        }
+      } catch (e) {
+        setStatus("Error (تصفير): " + (e?.message || e));
+      } finally {
+        resetBtn.disabled = false;
       }
-
-      currentStamps = Number(data.stamps ?? 0);
-      stampsLabel.textContent = `الأختام: ${currentStamps} / 5`;
-      setStatus("تم تصفير البطاقة");
     });
 
     const params = new URLSearchParams(location.search);
@@ -341,15 +362,14 @@
     localStorage.setItem("yasmina_card_code", currentCode);
     localStorage.setItem("yasmina_session_token", currentToken);
 
-    await createSessionIfSupported();
     renderQR();
-    await fetchStamps();
-
     if (params.get("manage") === "1") {
       showManage();
     } else {
       showQR();
     }
+
+    createSessionIfSupported().then(() => fetchStamps());
   </script>
 </body>
 </html>
