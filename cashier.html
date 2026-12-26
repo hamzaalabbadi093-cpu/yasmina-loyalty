@@ -133,6 +133,12 @@
     .btn-add { background: var(--ok); }
     .btn-reset { background: var(--warn); }
     .btn-back { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); }
+    .btn-ghost {
+      background: #fffdf9;
+      color: var(--accent-dark);
+      border: 1px solid var(--border);
+      font-size: 15px;
+    }
 
     .status {
       margin-top: 14px;
@@ -155,6 +161,9 @@
       <div class="sub">امسح الكود لفتح البطاقة</div>
       <div id="qrCodeLabel" class="code-box">YAS-101</div>
       <div class="qr-wrap"><div id="qrcode"></div></div>
+      <div class="btns">
+        <button id="newCodeBtn" class="btn-ghost" type="button">توليد كود جديد</button>
+      </div>
     </section>
 
     <section id="actionsScreen" class="hidden">
@@ -193,6 +202,7 @@
     const pinInput = document.getElementById("pinInput");
     const statusEl = document.getElementById("status");
 
+    const newCodeBtn = document.getElementById("newCodeBtn");
     const addStampBtn = document.getElementById("addStampBtn");
     const resetStampBtn = document.getElementById("resetStampBtn");
     const backCodeBtn = document.getElementById("backCodeBtn");
@@ -254,10 +264,13 @@
       localStorage.setItem("cashier_card_code", cardCode);
       localStorage.setItem("cashier_session_token", sessionToken);
       try {
-        await supabase
+        const { error } = await supabase
           .from("scan_sessions")
           .upsert({ session_token: sessionToken, card_code: cardCode }, { onConflict: "session_token" });
-      } catch (_) {}
+        if (error) setStatus("تنبيه الجلسة: " + error.message);
+      } catch (e) {
+        setStatus("تنبيه اتصال: " + (e?.message || e));
+      }
     }
 
     async function loadCardStamps() {
@@ -334,6 +347,7 @@
     }
 
     async function startNewSession() {
+      newCodeBtn.disabled = true;
       cardCode = makeCardCode();
       sessionToken = makeToken();
       stamps = 0;
@@ -343,7 +357,11 @@
       await saveCardStamps(0);
       openQRScreen();
       watchSessionClaimed();
+      setStatus("تم توليد كود جديد: " + cardCode);
+      newCodeBtn.disabled = false;
     }
+
+    newCodeBtn.addEventListener("click", startNewSession);
 
     addStampBtn.addEventListener("click", async () => {
       if (!checkPin()) return;
