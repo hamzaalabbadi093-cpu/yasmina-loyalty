@@ -74,6 +74,8 @@
       justify-content: center;
       border: 2px solid var(--gold);
       margin-bottom: 12px;
+      min-width: 228px;
+      min-height: 228px;
     }
 
     .session-link {
@@ -86,6 +88,26 @@
       border: 1px solid var(--border);
       margin-bottom: 12px;
     }
+
+    .field-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    input {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    input::placeholder { color: var(--muted); font-weight: 500; }
 
     .btns { display: grid; gap: 10px; margin-top: 8px; }
 
@@ -106,6 +128,18 @@
     .ok { background: var(--ok); color: #fff; }
     .warn { background: var(--warn); color: #fff; }
     .ghost { background: var(--panel-2); color: var(--ink); border: 1px solid var(--border); }
+
+    .customer-tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: #f5d8c8;
+    }
 
     .stamps-box {
       background: var(--panel-2);
@@ -134,7 +168,7 @@
 </head>
 <body>
   <div class="box">
-    <!-- شاشة 1: QR مباشرة + توليد كود/جلسة جديدة -->
+    <!-- شاشة 1: QR -->
     <section id="qrView">
       <div class="badge">كاشير الياسمينة</div>
       <h1>امسح الكود لفتح البطاقة</h1>
@@ -148,16 +182,23 @@
       </div>
     </section>
 
-    <!-- شاشة 2: خيارات الزبون (+1 / تصفير / رجوع لصفحة QR) -->
+    <!-- شاشة 2: خيارات الزبون -->
     <section id="manageView" class="hidden">
       <div class="badge">إدارة بطاقة الزبون</div>
-      <h1>رقم الزبون</h1>
+      <div id="customerTypeTag" class="customer-tag">بانتظار رقم الزبون</div>
       <div id="manageCodeLabel" class="code">YAS-104</div>
+
+      <div class="field-row">
+        <input id="phoneInput" type="tel" inputmode="tel" placeholder="رقم الزبون (مثال: 079...)" />
+        <button id="checkPhoneBtn" class="ghost" type="button">فحص</button>
+      </div>
+
       <div id="stampsLabel" class="stamps-box">الأختام: 0 / 5</div>
 
       <div class="btns">
         <button id="addBtn" class="ok" type="button">+1 ختم</button>
         <button id="resetBtn" class="warn" type="button">تصفير البطاقة</button>
+        <button id="manageNewCodeBtn" class="primary" type="button">توليد كود جديد</button>
         <button id="backQrBtn" class="ghost" type="button">رجوع لصفحة QR</button>
       </div>
     </section>
@@ -170,21 +211,42 @@
   <script>
     const SUPABASE_URL = "https://httszgngnwzqkgwmnpsj.supabase.co";
     const SUPABASE_KEY = "sb_publishable_ujGXwQmUkeCMeAiqzkPtKQ_m2m7u_4T";
-    const sb = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
-
     const BASE_URL = "https://hamzaalabbadi093-cpu.github.io/yasmina-loyalty/";
+
+    const sb = (window.supabase && typeof window.supabase.createClient === "function")
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+      : null;
+
+    const LOCAL_CARDS_KEY = "yasmina_cards_db_v1";
+    const LOCAL_PHONES_KEY = "yasmina_phones_db_v1";
 
     const qrView = document.getElementById("qrView");
     const manageView = document.getElementById("manageView");
     const qrCodeLabel = document.getElementById("qrCodeLabel");
     const manageCodeLabel = document.getElementById("manageCodeLabel");
     const sessionUrlText = document.getElementById("sessionUrlText");
+    const customerTypeTag = document.getElementById("customerTypeTag");
+    const phoneInput = document.getElementById("phoneInput");
     const stampsLabel = document.getElementById("stampsLabel");
     const statusEl = document.getElementById("status");
 
-    let currentCode = localStorage.getItem("yasmina_card_code") || "YAS-104";
-    let currentToken = localStorage.getItem("yasmina_session_token") || makeToken();
-    let currentStamps = 0;
+    function readJson(key, fallback) {
+      try {
+        return JSON.parse(localStorage.getItem(key) || JSON.stringify(fallback));
+      } catch (_) {
+        return fallback;
+      }
+    }
+
+    function writeJson(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (_) {}
+    }
+
+    function normalizePhone(raw) {
+      return String(raw || "").replace(/\D+/g, "").trim();
+    }
 
     function makeToken() {
       return "s_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
@@ -194,19 +256,34 @@
       statusEl.textContent = msg;
     }
 
-    function buildCardUrl() {
-      return `${BASE_URL}?card=${encodeURIComponent(currentCode)}&s=${encodeURIComponent(currentToken)}`;
+    const params = new URLSearchParams(location.search);
+    let currentCode = (params.get("card") || localStorage.getItem("yasmina_card_code") || "YAS-104").trim().toUpperCase();
+    let currentToken = (params.get("s") || localStorage.getItem("yasmina_session_token") || makeToken()).trim();
+    let currentPhone = normalizePhone(params.get("phone") || localStorage.getItem("yasmina_last_phone") || "");
+    let currentStamps = 0;
+
+    function persistState() {
+      localStorage.setItem("yasmina_card_code", currentCode);
+      localStorage.setItem("yasmina_session_token", currentToken);
+      if (currentPhone) localStorage.setItem("yasmina_last_phone", currentPhone);
+    }
+
+    function buildScanUrl() {
+      const u = new URL(BASE_URL);
+      u.searchParams.set("card", currentCode);
+      u.searchParams.set("s", currentToken);
+      u.searchParams.set("scanned", "1");
+      return u.toString();
     }
 
     function renderQR() {
       qrCodeLabel.textContent = currentCode;
       manageCodeLabel.textContent = currentCode;
-      const url = buildCardUrl();
+      const url = buildScanUrl();
       sessionUrlText.textContent = url;
 
       const target = document.getElementById("qrcode");
       target.innerHTML = "";
-
       if (typeof QRCode === "function") {
         new QRCode(target, {
           text: url,
@@ -215,65 +292,91 @@
           colorDark: "#241b18",
           colorLight: "#fcf8f3"
         });
-      } else {
-        setStatus("تعذر تحميل مكتبة QRCode");
       }
     }
 
-    async function fetchStamps() {
-      if (!sb) {
-        setStatus("مكتبة Supabase غير متاحة حالياً");
+    function getLocalCardStamps(code) {
+      const db = readJson(LOCAL_CARDS_KEY, {});
+      return Number(db[code]?.stamps ?? 0);
+    }
+
+    function saveLocalCard(code, stamps, phone) {
+      const db = readJson(LOCAL_CARDS_KEY, {});
+      db[code] = { stamps: Number(stamps), phone: phone || db[code]?.phone || "", updatedAt: Date.now() };
+      writeJson(LOCAL_CARDS_KEY, db);
+    }
+
+    function checkCustomerType(phone) {
+      const clean = normalizePhone(phone);
+      if (!clean) {
+        customerTypeTag.textContent = "بانتظار رقم الزبون";
         return;
       }
-      try {
-        const { data, error } = await sb
-          .from("cards")
-          .select("card_code, stamps")
-          .eq("card_code", currentCode)
-          .maybeSingle();
-
-        if (error) {
-          setStatus("Error قراءة: " + error.message);
-          return;
-        }
-
-        if (!data) {
-          const ins = await sb
-            .from("cards")
-            .insert({ card_code: currentCode, stamps: 0 })
-            .select("stamps")
-            .single();
-
-          if (ins.error) {
-            setStatus("Error إنشاء بطاقة: " + ins.error.message);
-            return;
-          }
-          currentStamps = Number(ins.data?.stamps ?? 0);
-        } else {
-          currentStamps = Number(data.stamps ?? 0);
-        }
-
-        stampsLabel.textContent = `الأختام: ${currentStamps} / 5`;
-      } catch (e) {
-        setStatus("Error اتصال: " + (e?.message || e));
+      const phones = readJson(LOCAL_PHONES_KEY, {});
+      if (phones[clean]) {
+        customerTypeTag.textContent = `زبون سابق (${phones[clean].visits || 1} زيارة)`;
+      } else {
+        customerTypeTag.textContent = "زبون جديد (أول مرة)";
       }
     }
 
-    async function createSessionIfSupported() {
+    function registerCustomerPhone(phone, incrementVisit = false) {
+      const clean = normalizePhone(phone);
+      if (!clean) return;
+      currentPhone = clean;
+      phoneInput.value = clean;
+
+      const phones = readJson(LOCAL_PHONES_KEY, {});
+      const isNew = !phones[clean];
+      if (isNew) {
+        phones[clean] = { cardCode: currentCode, visits: 1, createdAt: Date.now() };
+      } else if (incrementVisit) {
+        phones[clean].visits = Number(phones[clean].visits || 1) + 1;
+        phones[clean].cardCode = currentCode;
+      }
+      writeJson(LOCAL_PHONES_KEY, phones);
+      persistState();
+      checkCustomerType(clean);
+      return isNew;
+    }
+
+    async function syncCardToCloud(stamps) {
       if (!sb) return;
       try {
-        await sb.from("scan_sessions").upsert(
-          { session_token: currentToken, card_code: currentCode },
-          { onConflict: "session_token" }
-        );
+        await sb
+          .from("cards")
+          .upsert({ card_code: currentCode, stamps: Number(stamps) }, { onConflict: "card_code" });
       } catch (_) {}
+    }
+
+    async function loadCardStamps() {
+      let stamps = getLocalCardStamps(currentCode);
+
+      if (sb) {
+        try {
+          const { data, error } = await sb
+            .from("cards")
+            .select("stamps")
+            .eq("card_code", currentCode)
+            .maybeSingle();
+          if (!error && data && typeof data.stamps === "number") {
+            stamps = Number(data.stamps);
+            saveLocalCard(currentCode, stamps, currentPhone);
+          }
+        } catch (_) {}
+      }
+
+      currentStamps = Math.max(0, Math.min(5, stamps));
+      stampsLabel.textContent = `الأختام: ${currentStamps} / 5`;
     }
 
     function showManage() {
       qrView.classList.add("hidden");
       manageView.classList.remove("hidden");
-      fetchStamps();
-      setStatus("وضع إدارة الزبون: " + currentCode);
+      phoneInput.value = currentPhone;
+      checkCustomerType(currentPhone);
+      loadCardStamps();
+      setStatus("تم التحويل لخيارات الزبون: " + currentCode);
     }
 
     function showQR() {
@@ -283,93 +386,81 @@
       setStatus("جاهز لمسح الـ QR");
     }
 
-    document.getElementById("newCodeBtn").addEventListener("click", async () => {
+    async function generateNewCode() {
       const rand = Math.floor(100 + Math.random() * 900);
       currentCode = `YAS-${rand}`;
       currentToken = makeToken();
-      localStorage.setItem("yasmina_card_code", currentCode);
-      localStorage.setItem("yasmina_session_token", currentToken);
-
+      currentStamps = 0;
+      saveLocalCard(currentCode, 0, currentPhone);
+      persistState();
       renderQR();
-      await createSessionIfSupported();
-      await fetchStamps();
+      stampsLabel.textContent = "الأختام: 0 / 5";
+      await syncCardToCloud(0);
+      showQR();
       setStatus("تم توليد كود جديد: " + currentCode);
-    });
+    }
 
+    document.getElementById("newCodeBtn").addEventListener("click", generateNewCode);
+    document.getElementById("manageNewCodeBtn").addEventListener("click", generateNewCode);
     document.getElementById("openManageBtn").addEventListener("click", showManage);
     document.getElementById("backQrBtn").addEventListener("click", showQR);
 
-    document.getElementById("addBtn").addEventListener("click", async () => {
-      if (!sb) return setStatus("لا يوجد اتصال بـ Supabase");
-      const addBtn = document.getElementById("addBtn");
-      addBtn.disabled = true;
-      const next = Math.min(5, currentStamps + 1);
-
-      try {
-        const { data, error } = await sb
-          .from("cards")
-          .upsert({ card_code: currentCode, stamps: next }, { onConflict: "card_code" })
-          .select("stamps")
-          .single();
-
-        if (error) {
-          setStatus("Error (+1): " + error.message);
-        } else {
-          currentStamps = Number(data.stamps ?? next);
-          stampsLabel.textContent = `الأختام: ${currentStamps} / 5`;
-          setStatus(currentStamps === 5 ? "اكتملت الأختام (5/5)!" : "تمت إضافة ختم (+1)");
-        }
-      } catch (e) {
-        setStatus("Error (+1): " + (e?.message || e));
-      } finally {
-        addBtn.disabled = false;
+    document.getElementById("checkPhoneBtn").addEventListener("click", () => {
+      const clean = normalizePhone(phoneInput.value);
+      if (!clean) {
+        setStatus("اكتب رقم الزبون أولاً");
+        return;
       }
+      const phones = readJson(LOCAL_PHONES_KEY, {});
+      const isNew = !phones[clean];
+      registerCustomerPhone(clean, false);
+      if (isNew) {
+        setStatus(`رقم جديد لأول مرة: ${clean} — تم تسجيله`);
+      } else {
+        const linkedCode = phones[clean].cardCode;
+        if (linkedCode && linkedCode !== currentCode) {
+          currentCode = linkedCode;
+          persistState();
+          loadCardStamps();
+        }
+        setStatus(`زبون موجود مسبقاً: ${clean}`);
+      }
+    });
+
+    document.getElementById("addBtn").addEventListener("click", async () => {
+      const clean = normalizePhone(phoneInput.value) || currentPhone;
+      if (clean) {
+        registerCustomerPhone(clean, true);
+      }
+      currentStamps = Math.min(5, currentStamps + 1);
+      saveLocalCard(currentCode, currentStamps, currentPhone);
+      stampsLabel.textContent = `الأختام: ${currentStamps} / 5`;
+      await syncCardToCloud(currentStamps);
+      setStatus(currentStamps === 5 ? "اكتملت الأختام (5/5)!" : "تمت إضافة ختم (+1)");
     });
 
     document.getElementById("resetBtn").addEventListener("click", async () => {
-      if (!sb) return setStatus("لا يوجد اتصال بـ Supabase");
-      const resetBtn = document.getElementById("resetBtn");
-      resetBtn.disabled = true;
-
-      try {
-        const { data, error } = await sb
-          .from("cards")
-          .upsert({ card_code: currentCode, stamps: 0 }, { onConflict: "card_code" })
-          .select("stamps")
-          .single();
-
-        if (error) {
-          setStatus("Error (تصفير): " + error.message);
-        } else {
-          currentStamps = Number(data.stamps ?? 0);
-          stampsLabel.textContent = `الأختام: ${currentStamps} / 5`;
-          setStatus("تم تصفير البطاقة");
-        }
-      } catch (e) {
-        setStatus("Error (تصفير): " + (e?.message || e));
-      } finally {
-        resetBtn.disabled = false;
-      }
+      currentStamps = 0;
+      saveLocalCard(currentCode, 0, currentPhone);
+      stampsLabel.textContent = "الأختام: 0 / 5";
+      await syncCardToCloud(0);
+      setStatus("تم تصفير البطاقة");
     });
 
-    const params = new URLSearchParams(location.search);
-    const paramCard = (params.get("card") || "").trim().toUpperCase();
-    const paramToken = (params.get("s") || "").trim();
-
-    if (paramCard) currentCode = paramCard;
-    if (paramToken) currentToken = paramToken;
-
-    localStorage.setItem("yasmina_card_code", currentCode);
-    localStorage.setItem("yasmina_session_token", currentToken);
-
+    persistState();
     renderQR();
-    if (params.get("manage") === "1") {
+    loadCardStamps();
+
+    const shouldOpenManage =
+      params.get("manage") === "1" ||
+      params.get("scanned") === "1" ||
+      Boolean(params.get("phone"));
+
+    if (shouldOpenManage) {
       showManage();
     } else {
       showQR();
     }
-
-    createSessionIfSupported().then(() => fetchStamps());
   </script>
 </body>
 </html>
