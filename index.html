@@ -862,6 +862,50 @@
     } else {
       await claim(null, false);
     }
-  </script>
+  <script>
+  (function () {
+    const params = new URLSearchParams(location.search);
+    const cardCode = (params.get("card") || localStorage.getItem("yasmina_card_code") || "YAS-104").trim().toUpperCase();
+    const paramStamps = Number(params.get("stamps"));
+
+    function readFallbackStamps() {
+      if (!Number.isNaN(paramStamps) && params.has("stamps")) {
+        return Math.max(0, Math.min(5, paramStamps));
+      }
+      try {
+        const db = JSON.parse(localStorage.getItem("yasmina_cards_db_v1") || "{}");
+        if (db[cardCode] && typeof db[cardCode].stamps === "number") {
+          return Math.max(0, Math.min(5, db[cardCode].stamps));
+        }
+      } catch (_) {}
+      return 0;
+    }
+
+    function applyFallbackUI(stamps) {
+      const cardEl = document.querySelector("[data-card-code], #cardCode, .card-code");
+      if (cardEl && (!cardEl.textContent || cardEl.textContent.includes("—"))) {
+        cardEl.textContent = cardCode;
+      }
+      const stampsTextEl = document.querySelector("[data-stamps-text], #stampsText, .stamps-count");
+      if (stampsTextEl && stampsTextEl.textContent.includes("0 / 5")) {
+        stampsTextEl.textContent = `${stamps} / 5 أختام`;
+      }
+      const errEl = document.querySelector("[data-error], #errorBox, .error-box, .status-error");
+      if (errEl && /load failed|failed to fetch/i.test(errEl.textContent || "")) {
+        errEl.textContent = "وضع عدم الاتصال (محلي)";
+      }
+    }
+
+    window.addEventListener("unhandledrejection", function (ev) {
+      const msg = String(ev?.reason?.message || ev?.reason || "");
+      if (/load failed|failed to fetch/i.test(msg)) {
+        ev.preventDefault();
+        applyFallbackUI(readFallbackStamps());
+      }
+    });
+
+    setTimeout(() => applyFallbackUI(readFallbackStamps()), 1200);
+  })();
+</script>
 </body>
 </html>
