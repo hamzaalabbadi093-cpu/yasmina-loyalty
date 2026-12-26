@@ -6,23 +6,17 @@
   <title>بطاقة ولاء الياسمينة</title>
   <style>
     :root {
-      --bg-cream: #f6efe6;
-      --card-cream: #fcf8f3;
-      --brown-dark: #3b231a;
-      --brown-muted: #7a5c4e;
-      --burgundy: #6e1d2b;
-      --burgundy-soft: rgba(110, 29, 43, 0.12);
-      --border-warm: rgba(59, 35, 26, 0.18);
-
-      /* ألوان الدوائر: اتركها كما كانت */
-      --stamp-empty-bg: #efe5d8;
-      --stamp-empty-border: #cbb7a3;
-      --stamp-filled-bg: #2e7d5b;
-      --stamp-filled-text: #ffffff;
+      --bg: #f6efe6;
+      --card: #fcf8f3;
+      --ink: #3b231a;
+      --muted: #7a5c4e;
+      --accent: #6e1d2b;
+      --line: rgba(59, 35, 26, 0.18);
+      --empty: #efe5d8;
+      --empty-border: #cbb7a3;
+      --filled: #2e7d5b;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       min-height: 100vh;
@@ -30,91 +24,46 @@
       place-items: center;
       padding: 18px;
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      background: radial-gradient(circle at top, #efe3d5 0%, var(--bg-cream) 65%);
-      color: var(--brown-dark);
+      background: var(--bg);
+      color: var(--ink);
     }
-
-    .loyalty-card {
+    .card {
       width: 100%;
-      max-width: 420px;
-      background: var(--card-cream);
-      border: 1px solid var(--border-warm);
-      border-radius: 26px;
-      padding: 24px 20px;
-      box-shadow: 0 18px 38px rgba(59, 35, 26, 0.14);
+      max-width: 410px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px 18px;
+      box-shadow: 0 14px 30px rgba(59, 35, 26, 0.12);
     }
-
-    .header {
+    .top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
+      align-items: center;
+      margin-bottom: 12px;
     }
-
-    .brand {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--brown-dark);
-    }
-
-    .badge-yasmina {
-      background: var(--burgundy-soft);
-      color: var(--burgundy);
-      border: 1px solid rgba(110, 29, 43, 0.28);
-      padding: 5px 12px;
+    h1 { margin: 0; font-size: 21px; }
+    .code-tag {
+      background: rgba(110, 29, 43, 0.12);
+      color: var(--accent);
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
     }
-
-    .code-box {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    input {
-      flex: 1;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border-warm);
-      background: #fff;
-      color: var(--brown-dark);
-      font-size: 15px;
-      outline: none;
-    }
-
-    input:focus {
-      border-color: var(--burgundy);
-    }
-
-    button {
-      padding: 12px 16px;
-      border-radius: 14px;
-      border: 0;
-      background: var(--burgundy);
-      color: #fff9f4;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .stamps-wrap {
+    .rows {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
       margin: 18px 0 14px;
     }
-
-    .stamps-row {
+    .row {
       display: flex;
       justify-content: center;
       gap: 14px;
     }
-
-    .stamp {
+    .circle {
       width: 68px;
       height: 68px;
       border-radius: 50%;
@@ -122,45 +71,36 @@
       place-items: center;
       font-size: 22px;
       font-weight: 800;
-      background: var(--stamp-empty-bg);
-      border: 2px solid var(--stamp-empty-border);
-      color: var(--brown-muted);
-      transition: transform 0.15s ease;
+      background: var(--empty);
+      border: 2px solid var(--empty-border);
+      color: var(--muted);
     }
-
-    .stamp.filled {
-      background: var(--stamp-filled-bg);
-      border-color: var(--stamp-filled-bg);
-      color: var(--stamp-filled-text);
+    .circle.filled {
+      background: var(--filled);
+      border-color: var(--filled);
+      color: #fff;
     }
-
-    .footer-note {
-      font-size: 14px;
-      color: var(--brown-muted);
+    .msg {
       text-align: center;
-      margin: 10px 0 0;
-      font-weight: 600;
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-weight: 700;
     }
   </style>
 </head>
 <body>
-  <main class="loyalty-card">
-    <div class="header">
-      <h1 class="brand">حلويات الياسمينة</h1>
-      <span class="badge-yasmina">بطاقة ولاء</span>
+  <main class="card">
+    <div class="top">
+      <h1>حلويات الياسمينة</h1>
+      <span id="cardLabel" class="code-tag">---</span>
     </div>
 
-    <div class="code-box">
-      <input id="cardInput" type="text" placeholder="أدخل رمز البطاقة (مثال: YAS-104)" />
-      <button id="loadBtn" type="button">عرض</button>
+    <div class="rows">
+      <div id="rowTop" class="row"></div>
+      <div id="rowBottom" class="row"></div>
     </div>
 
-    <div class="stamps-wrap" aria-label="الأختام">
-      <div id="rowTop" class="stamps-row"></div>
-      <div id="rowBottom" class="stamps-row"></div>
-    </div>
-
-    <p id="statusText" class="footer-note">5 أختام = جائزة مجانية</p>
+    <p id="msg" class="msg">الأختام: 0 / 5</p>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -169,52 +109,40 @@
     const SUPABASE_ANON_KEY = "sb_publishable_ujGXwQmUkeCMeAiqzkPtKQ_m2m7u_4T";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    const cardInput = document.getElementById("cardInput");
-    const loadBtn = document.getElementById("loadBtn");
-    const rowTop = document.getElementById("rowTop");
-    const rowBottom = document.getElementById("rowBottom");
-    const statusText = document.getElementById("statusText");
+    const params = new URLSearchParams(location.search);
+    const code = (params.get("card") || localStorage.getItem("yasmina_last_card") || "YAS-104").trim().toUpperCase();
+    document.getElementById("cardLabel").textContent = code;
 
-    function renderStamps(count = 0) {
-      rowTop.innerHTML = "";
-      rowBottom.innerHTML = "";
-
+    function paint(stamps) {
+      const top = document.getElementById("rowTop");
+      const bottom = document.getElementById("rowBottom");
+      top.innerHTML = "";
+      bottom.innerHTML = "";
       for (let i = 1; i <= 5; i++) {
         const el = document.createElement("div");
-        el.className = "stamp" + (i <= count ? " filled" : "");
-        el.textContent = i <= count ? "✓" : i;
-        if (i <= 3) rowTop.appendChild(el);
-        else rowBottom.appendChild(el);
+        el.className = "circle" + (i <= stamps ? " filled" : "");
+        el.textContent = i <= stamps ? "✓" : i;
+        if (i <= 3) top.appendChild(el);
+        else bottom.appendChild(el);
       }
-
-      statusText.textContent = `الأختام: ${count} / 5`;
+      document.getElementById("msg").textContent = `الأختام: ${stamps} / 5`;
     }
 
-    async function loadCard(code) {
-      const clean = (code || "").trim().toUpperCase();
-      if (!clean) return renderStamps(0);
-
-      localStorage.setItem("yasmina_last_card", clean);
+    async function load() {
+      paint(0);
       const { data, error } = await sb
         .from("cards")
-        .select("card_code, stamps")
-        .eq("card_code", clean)
+        .select("stamps")
+        .eq("card_code", code)
         .maybeSingle();
-
       if (error) {
-        statusText.textContent = "تعذر جلب البطاقة حالياً.";
-        return renderStamps(0);
+        document.getElementById("msg").textContent = "تعذر قراءة البطاقة";
+        return;
       }
-      renderStamps(data?.stamps ?? 0);
+      paint(data?.stamps ?? 0);
     }
 
-    loadBtn.addEventListener("click", () => loadCard(cardInput.value));
-
-    const params = new URLSearchParams(location.search);
-    const initialCard = params.get("card") || localStorage.getItem("yasmina_last_card") || "";
-    cardInput.value = initialCard;
-    renderStamps(0);
-    if (initialCard) loadCard(initialCard);
+    load();
   </script>
 </body>
 </html>
