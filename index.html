@@ -6,19 +6,18 @@
   <title>كرت ولاء الياسمينة</title>
   <style>
     :root {
-      --bg: #f6efe6;
-      --bg-grad: radial-gradient(circle at top, #fcf8f3 0%, #f3e7d8 56%, #e4d0b9 100%);
-      --card-grad: linear-gradient(168deg, #fffdfa 0%, #f8f0e4 55%, #ead8c3 100%);
-      --ink: #3b231a;
-      --muted: #7a5c4e;
-      --accent: #6e1d2b;
-      --accent-dark: #451019;
-      --gold: #a4764b;
-      --gold-soft: #f5eadc;
-      --border: #d9c1a7;
-      --ok: #2e7d5b;
-      --ok-bg: #e7f4ed;
-      --progress: 0%;
+      --bg: #f2f8fa;
+      --bg-grad: radial-gradient(circle at top, #fbfeff 0%, #e6f3f8 52%, #d4eaf2 100%);
+      --card-grad: linear-gradient(165deg, #ffffff 0%, #f6fcfe 55%, #e7f4f8 100%);
+      --ink: #16303d;
+      --muted: #4f7282;
+      --accent: #1d5f7a;
+      --accent-dark: #124154;
+      --gold: #e06d53;
+      --gold-soft: #fff1ed;
+      --border: #c5e0ea;
+      --ok: #15803d;
+      --ok-bg: #e8f8ee;
     }
 
     * { box-sizing: border-box; }
@@ -62,18 +61,18 @@
       position: relative;
       z-index: 2;
       width: 100%;
-      min-height: 585px;
+      min-height: 575px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       background:
-        radial-gradient(circle at 90% 8%, rgba(164, 118, 75, 0.2), transparent 42%),
-        radial-gradient(circle at 10% 92%, rgba(110, 29, 43, 0.12), transparent 48%),
+        radial-gradient(circle at 88% 10%, rgba(224, 109, 83, 0.16), transparent 44%),
+        radial-gradient(circle at 12% 90%, rgba(29, 95, 122, 0.13), transparent 48%),
         var(--card-grad);
       border: 1.5px solid var(--border);
       border-radius: 30px;
       padding: 30px 22px 26px;
-      box-shadow: 0 24px 54px rgba(59, 35, 26, 0.16);
+      box-shadow: 0 22px 50px rgba(29, 95, 122, 0.14);
       overflow: hidden;
     }
 
@@ -82,7 +81,7 @@
       position: absolute;
       inset: 0 0 auto 0;
       height: 7px;
-      background: linear-gradient(90deg, var(--gold), #8c583a, var(--accent), var(--accent-dark), var(--gold));
+      background: linear-gradient(90deg, var(--accent), var(--gold), #3b96b8, var(--gold), var(--accent));
     }
 
     .card.shake {
@@ -101,22 +100,10 @@
       margin-bottom: 8px;
     }
 
-    .badge-top {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--accent);
-      background: rgba(110, 29, 43, 0.11);
-      border: 1px solid rgba(110, 29, 43, 0.28);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
     h1 {
-      margin: 2px 0 0;
+      margin: 6px 0 0;
       text-align: center;
-      color: var(--accent-dark);
+      color: var(--accent);
       font-size: 28px;
       letter-spacing: -0.3px;
     }
@@ -126,7 +113,7 @@
       font-size: 26px;
       font-weight: 900;
       letter-spacing: 0.4px;
-      background: linear-gradient(90deg, var(--gold) 0%, #7a4b34 45%, var(--accent) 100%);
+      background: linear-gradient(90deg, var(--accent) 0%, var(--gold) 55%, #247b9e 100%);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
@@ -145,7 +132,7 @@
       padding: 13px 14px;
       border-radius: 14px;
       border: 1px solid var(--border);
-      background: #fffdf9;
+      background: #ffffff;
       color: var(--ink);
       font-size: 16px;
       outline: none;
@@ -154,7 +141,7 @@
 
     input:focus {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(110, 29, 43, 0.16);
+      box-shadow: 0 0 0 3px rgba(29, 95, 122, 0.16);
     }
 
     button {
@@ -162,7 +149,7 @@
       border-radius: 14px;
       padding: 13px 18px;
       background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      color: #fff9f4;
+      color: #fff;
       font-weight: 700;
       font-size: 15px;
       cursor: pointer;
@@ -174,21 +161,15 @@
 
     .meta {
       display: flex;
-      flex-direction: column;
-      gap: 9px;
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 14px;
-      padding: 13px 16px;
-      border-radius: 18px;
-      background: var(--gold-soft);
-      border: 1px solid rgba(110, 29, 43, 0.2);
-    }
-
-    .meta-top {
-      display: flex;
       justify-content: space-between;
       align-items: center;
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(224, 109, 83, 0.35);
     }
 
     .meta strong {
@@ -197,27 +178,11 @@
       font-weight: 900;
     }
 
-    .progress-track {
-      width: 100%;
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(59, 35, 26, 0.12);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      width: var(--progress);
-      height: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--gold), #8c583a, var(--accent), var(--accent-dark));
-      transition: width 0.35s ease;
-    }
-
     .stamps {
       display: flex;
       flex-direction: column;
       gap: 16px;
-      margin: 24px 0;
+      margin: 26px 0;
     }
 
     .stamps-row {
@@ -231,28 +196,22 @@
       width: 78px;
       height: 78px;
       border-radius: 50%;
-      border: 2.5px dashed var(--ring-border, #cbb7a3);
+      border: 2.5px dashed #9fc4d4;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
       font-size: 22px;
       color: var(--muted);
-      background: #fcf8f3;
-      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.25s ease;
+      background: #f7fcfe;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.18s ease;
     }
 
-    .dot[data-step="1"] { --ring-border: #b88c63; --fill-grad: radial-gradient(circle at 30% 25%, #c59b72, #855a3b); --ring-color: rgba(164, 118, 75, 0.65); }
-    .dot[data-step="2"] { --ring-border: #9f6d4c; --fill-grad: radial-gradient(circle at 30% 25%, #ad7956, #6b422a); --ring-color: rgba(138, 88, 58, 0.7); }
-    .dot[data-step="3"] { --ring-border: #8c484a; --fill-grad: radial-gradient(circle at 30% 25%, #9d5153, #5b222a); --ring-color: rgba(122, 46, 56, 0.74); }
-    .dot[data-step="4"] { --ring-border: #7a2835; --fill-grad: radial-gradient(circle at 30% 25%, #8a2c3b, #4c131d); --ring-color: rgba(110, 29, 43, 0.8); }
-    .dot[data-step="5"] { --ring-border: #6e1d2b; --fill-grad: radial-gradient(circle at 30% 25%, #8b2638, #3b0b13); --ring-color: rgba(110, 29, 43, 0.88); }
-
     .dot.filled {
-      border: 2.5px solid #f6efe6;
-      background: var(--fill-grad);
-      color: #fff9f4;
-      box-shadow: 0 9px 20px var(--ring-color);
+      border: 2.5px solid var(--gold);
+      background: radial-gradient(circle at 30% 25%, #2b83a6, var(--accent-dark));
+      color: #fff6f2;
+      box-shadow: 0 8px 18px rgba(29, 95, 122, 0.24);
     }
 
     .dot.filled::after {
@@ -269,7 +228,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 6px rgba(46, 125, 91, 0.32);
+      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.3);
     }
 
     .dot.ink-hit {
@@ -288,7 +247,7 @@
       position: absolute;
       inset: -8px;
       border-radius: 50%;
-      border: 3px solid var(--ring-color, rgba(110, 29, 43, 0.8));
+      border: 3px solid rgba(224, 109, 83, 0.72);
       animation: inkRing 0.65s ease-out forwards;
       pointer-events: none;
     }
@@ -309,7 +268,7 @@
       opacity: 0;
       will-change: transform, opacity;
       transform: translate3d(var(--start-x, 50vw), var(--start-y, -140px), 0) translate(-50%, -50%) scale(2.3) rotate(-18deg);
-      filter: drop-shadow(0 18px 22px rgba(59, 35, 26, 0.32));
+      filter: drop-shadow(0 18px 22px rgba(18, 65, 84, 0.28));
     }
 
     .stamper-overlay.active {
@@ -334,7 +293,7 @@
 
     .msg {
       text-align: center;
-      background: #fcf8f3;
+      background: #f5fbfd;
       border: 1px solid var(--border);
       padding: 15px 16px;
       border-radius: 18px;
@@ -345,26 +304,14 @@
 
     .msg.ok {
       background: var(--ok-bg);
-      border-color: rgba(46, 125, 91, 0.3);
+      border-color: rgba(21, 128, 61, 0.28);
       color: var(--ok);
-    }
-
-    .redeem-pill {
-      margin-top: 10px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 800;
-      color: #fff9f4;
-      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
-      padding: 9px 14px;
-      border-radius: 14px;
-      box-shadow: 0 8px 18px rgba(110, 29, 43, 0.25);
     }
 
     .actions {
       display: flex;
       justify-content: center;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .link-btn {
@@ -395,27 +342,27 @@
     .celebration-banner.show { opacity: 1; }
 
     .celebration-text {
-      color: var(--ok);
-      background: rgba(252, 248, 243, 0.98);
-      border: 3.5px solid var(--ok);
+      color: #15803d;
+      background: rgba(255, 255, 255, 0.98);
+      border: 3.5px solid #22c55e;
       padding: 24px 48px;
       border-radius: 34px;
       font-size: 66px;
       font-weight: 900;
-      box-shadow: 0 26px 66px rgba(46, 125, 91, 0.28);
+      box-shadow: 0 26px 66px rgba(21, 128, 61, 0.28);
       transform: rotate(-9deg) scale(0.5);
     }
 
     .celebration-sub {
-      color: #fff9f4;
+      color: #fff;
       background: linear-gradient(135deg, var(--accent), var(--gold));
-      border: 2px solid #fcf8f3;
+      border: 2px solid #ffffff;
       padding: 9px 22px;
       border-radius: 999px;
       font-size: 16px;
       font-weight: 800;
       transform: rotate(-4deg);
-      box-shadow: 0 12px 26px rgba(59, 35, 26, 0.28);
+      box-shadow: 0 12px 26px rgba(29, 95, 122, 0.24);
     }
 
     .celebration-banner.show .celebration-text {
@@ -429,8 +376,8 @@
     }
 
     @keyframes bannerGlow {
-      from { box-shadow: 0 20px 48px rgba(46, 125, 91, 0.24); }
-      to { box-shadow: 0 28px 68px rgba(46, 125, 91, 0.42); }
+      from { box-shadow: 0 20px 48px rgba(21, 128, 61, 0.24); }
+      to { box-shadow: 0 28px 68px rgba(34, 197, 94, 0.42); }
     }
 
     .confetti-layer {
@@ -479,16 +426,16 @@
   </div>
 
   <svg class="stamper-overlay" id="stamperOverlay" viewBox="0 0 120 140" aria-hidden="true">
-    <ellipse cx="60" cy="116" rx="44" ry="16" fill="#3b231a" stroke="#a4764b" stroke-width="5"/>
-    <ellipse cx="60" cy="111" rx="44" ry="16" fill="#6e1d2b" stroke="#dfc3a2" stroke-width="4"/>
-    <ellipse cx="60" cy="111" rx="33" ry="11" fill="none" stroke="#f6efe6" stroke-width="2" stroke-dasharray="4 3"/>
-    <rect x="46" y="42" width="28" height="68" rx="8" fill="url(#royalGold)"/>
-    <circle cx="60" cy="34" r="24" fill="#2f1a14" stroke="#a4764b" stroke-width="3"/>
+    <ellipse cx="60" cy="116" rx="44" ry="16" fill="#124154" stroke="#e06d53" stroke-width="5"/>
+    <ellipse cx="60" cy="111" rx="44" ry="16" fill="#1d5f7a" stroke="#f5a693" stroke-width="4"/>
+    <ellipse cx="60" cy="111" rx="33" ry="11" fill="none" stroke="#ffe4dc" stroke-width="2" stroke-dasharray="4 3"/>
+    <rect x="46" y="42" width="28" height="68" rx="8" fill="url(#coralGrad)"/>
+    <circle cx="60" cy="34" r="24" fill="#103646" stroke="#e06d53" stroke-width="3"/>
     <defs>
-      <linearGradient id="royalGold" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#7a5233"/>
-        <stop offset="45%" stop-color="#e8d0b3"/>
-        <stop offset="100%" stop-color="#5d3d26"/>
+      <linearGradient id="coralGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#b84d35"/>
+        <stop offset="45%" stop-color="#f7b3a1"/>
+        <stop offset="100%" stop-color="#9e3d28"/>
       </linearGradient>
     </defs>
   </svg>
@@ -496,10 +443,9 @@
   <div class="card-wrap" id="cardWrap">
     <div class="card" id="cardBox">
       <div class="brand-header">
-        <div class="badge-top">بطاقة ولاء VIP</div>
         <h1>حلويات الياسمينة</h1>
         <div class="brand-en">AlYasmina Sweets</div>
-        <div class="sub">كل ختم يقرّبك أكثر للأحمر الملكي</div>
+        <div class="sub">كرت الولاء</div>
       </div>
 
       <div id="phoneBox" class="hidden">
@@ -510,18 +456,12 @@
       </div>
 
       <div class="meta">
-        <div class="meta-top">
-          <span id="cardLabel">البطاقة: —</span>
-          <strong id="countLabel">0 / 5 أختام</strong>
-        </div>
-        <div class="progress-track" aria-hidden="true">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
+        <span id="cardLabel">البطاقة: —</span>
+        <strong id="countLabel">0 / 5 أختام</strong>
       </div>
 
       <div class="stamps" id="stampsGrid"></div>
       <div class="msg" id="msg">جاري التحقق من الجلسة...</div>
-      <div class="redeem-pill hidden" id="redeemPill">🎁 أرِ هذه الشاشة للكاشير لاستلام جائزتك</div>
 
       <div class="actions">
         <button id="changePhoneBtn" class="link-btn hidden" type="button">تغيير الرقم المحفوظ</button>
@@ -538,8 +478,6 @@
 
     const params = new URLSearchParams(location.search);
     const sessionToken = (params.get("s") || "").trim();
-    const paramCard = (params.get("card") || "").trim().toUpperCase();
-    const paramStampsRaw = params.get("stamps");
 
     const cardBox = document.getElementById("cardBox");
     const phoneBox = document.getElementById("phoneBox");
@@ -548,10 +486,8 @@
     const changePhoneBtn = document.getElementById("changePhoneBtn");
     const cardLabel = document.getElementById("cardLabel");
     const countLabel = document.getElementById("countLabel");
-    const progressFill = document.getElementById("progressFill");
     const stampsGrid = document.getElementById("stampsGrid");
     const msgEl = document.getElementById("msg");
-    const redeemPill = document.getElementById("redeemPill");
     const confettiLayer = document.getElementById("confettiLayer");
     const celebrationBanner = document.getElementById("celebrationBanner");
     const celebrationText = document.getElementById("celebrationText");
@@ -559,6 +495,7 @@
 
     let displayedStamps = 0;
     let channel = null;
+    let pollTimer = null;
     let celebrationTimer = null;
     let confettiTimers = [];
     let stampQueue = [];
@@ -580,39 +517,6 @@
       msgEl.className = ok ? "msg ok" : "msg";
     }
 
-    function setProgress(n) {
-      const pct = Math.max(0, Math.min(100, (Number(n) || 0) * 20));
-      progressFill.style.setProperty("--progress", `${pct}%`);
-      redeemPill.classList.toggle("hidden", Number(n) < 5);
-    }
-
-    function readLocalCard(code) {
-      try {
-        const db = JSON.parse(localStorage.getItem("yasmina_cards_db_v1") || "{}");
-        if (code && db[code] && typeof db[code].stamps === "number") {
-          return Math.max(0, Math.min(5, Number(db[code].stamps)));
-        }
-      } catch (_) {}
-      return null;
-    }
-
-    function applyLocalFallback(reason = "") {
-      const code = paramCard || localStorage.getItem("yas_card_code") || localStorage.getItem("yasmina_card_code") || "YAS-104";
-      cardLabel.textContent = `البطاقة: ${code}`;
-
-      let stamps = 0;
-      if (paramStampsRaw !== null && paramStampsRaw !== "" && !Number.isNaN(Number(paramStampsRaw))) {
-        stamps = Math.max(0, Math.min(5, Number(paramStampsRaw)));
-      } else {
-        const localVal = readLocalCard(code);
-        if (localVal !== null) stamps = localVal;
-      }
-
-      syncStamps(stamps, false);
-      changePhoneBtn.classList.remove("hidden");
-      setMsg(reason ? `وضع محلي (${code}) — تعذر الاتصال بالخادم` : `وضع محلي (${code})`, stamps > 0);
-    }
-
     function triggerHaptic(pattern = [90, 50, 120]) {
       try {
         if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
@@ -631,7 +535,7 @@
     }
 
     function spawnRainDropBatch(pieces = 18, emojis = 12) {
-      const colors = ["#2e7d5b", "#a4764b", "#8c583a", "#6e1d2b", "#3b231a", "#c59b72"];
+      const colors = ["#16a34a", "#e06d53", "#1d5f7a", "#22c55e", "#f59e0b", "#38bdf8", "#0ea5e9"];
       const emojiSet = ["🎉", "🎊", "✨", "🌟", "🥳", "🍬", "🎁", "🎈", "💫"];
 
       for (let i = 0; i < pieces; i++) {
@@ -688,7 +592,6 @@
     function buildDots(filledCount, pendingIndex = null) {
       const n = Math.max(0, Math.min(5, Number(filledCount) || 0));
       countLabel.textContent = `${n} / 5 أختام`;
-      setProgress(n);
       stampsGrid.innerHTML = "";
 
       const row1 = document.createElement("div");
@@ -700,7 +603,6 @@
       for (let i = 1; i <= 5; i++) {
         const el = document.createElement("div");
         const isFilled = i <= n;
-        el.dataset.step = String(i);
         el.className = isFilled ? "dot filled" : "dot";
         el.textContent = i;
         if (i === pendingIndex) targetDot = el;
@@ -738,7 +640,6 @@
         void targetDot.offsetWidth;
         targetDot.classList.add("ink-hit");
         countLabel.textContent = `${nextStamp} / 5 أختام`;
-        setProgress(nextStamp);
         setMsg(stampMessages[nextStamp] || stampMessages[0], true);
         triggerImpactShake(isFinal);
         triggerHaptic(isFinal ? [160, 80, 180, 80, 160] : [90, 45, 110]);
@@ -790,87 +691,94 @@
     }
 
     async function subscribeCard(code) {
+      if (channel) await supabase.removeChannel(channel);
+      clearInterval(pollTimer);
       cardLabel.textContent = `البطاقة: ${code}`;
-      try {
-        if (channel) await supabase.removeChannel(channel);
 
-        const { data, error } = await supabase
-          .from("cards")
-          .select("stamps")
-          .eq("card_code", code)
-          .maybeSingle();
+      const { data } = await supabase
+        .from("cards")
+        .select("stamps")
+        .eq("card_code", code)
+        .maybeSingle();
 
-        if (error) throw error;
-        if (data) syncStamps(data.stamps, false);
-
-        channel = supabase
-          .channel(`card-${code}`)
-          .on(
-            "postgres_changes",
-            { event: "*", schema: "public", table: "cards", filter: `card_code=eq.${code}` },
-            (payload) => {
-              const nextStamps = Number(payload.new?.stamps ?? 0);
-              syncStamps(nextStamps, true);
-            }
-          )
-          .subscribe();
-      } catch (_) {
-        applyLocalFallback("offline");
+      if (data) {
+        syncStamps(data.stamps, false);
       }
+
+      channel = supabase
+        .channel(`card-${code}`)
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "cards", filter: `card_code=eq.${code}` },
+          (payload) => {
+            const nextStamps = Number(payload.new?.stamps ?? 0);
+            syncStamps(nextStamps, true);
+          }
+        )
+        .subscribe();
+
+      // احتياط: قراءة تلقائية كل 3 ثواني في حال تأخر Realtime
+      pollTimer = setInterval(async () => {
+        try {
+          const { data: latest } = await supabase
+            .from("cards")
+            .select("stamps")
+            .eq("card_code", code)
+            .maybeSingle();
+          if (latest && typeof latest.stamps === "number") {
+            syncStamps(latest.stamps, true);
+          }
+        } catch (_) {}
+      }, 3000);
     }
 
     async function claim(phone = null, isAuto = false) {
       const normalized = phone ? cleanPhone(phone) : null;
 
       if (!sessionToken) {
-        applyLocalFallback("");
+        setMsg("افتح البطاقة عبر مسح QR من تليفون المحل.");
         const savedCode = localStorage.getItem("yas_card_code");
         if (savedCode) {
+          changePhoneBtn.classList.remove("hidden");
           await subscribeCard(savedCode);
-        } else {
-          setMsg("افتح البطاقة عبر مسح QR من تليفون المحل.");
         }
         return;
       }
 
-      try {
-        const { data, error } = await supabase.rpc("claim_scan_session", {
-          p_session_token: sessionToken,
-          p_phone: normalized
-        });
+      const { data, error } = await supabase.rpc("claim_scan_session", {
+        p_session_token: sessionToken,
+        p_phone: normalized
+      });
 
-        if (error) {
-          if (isAuto && localStorage.getItem("yas_phone")) {
-            phoneBox.classList.remove("hidden");
-            changePhoneBtn.classList.remove("hidden");
-            setMsg("تعذر الربط التلقائي بالرقم المحفوظ، أدخل رقمك أو غيّره.");
-            return;
-          }
-          applyLocalFallback(error.message);
+      if (error) {
+        if (isAuto && localStorage.getItem("yas_phone")) {
+          phoneBox.classList.remove("hidden");
+          changePhoneBtn.classList.remove("hidden");
+          setMsg("تعذر الربط التلقائي بالرقم المحفوظ، أدخل رقمك أو غيّره.");
           return;
         }
+        setMsg("خطأ: " + error.message);
+        return;
+      }
 
-        const row = Array.isArray(data) ? data[0] : data;
-        if (row?.card_code) {
-          localStorage.setItem("yas_card_code", row.card_code);
-          if (row.phone || normalized) {
-            localStorage.setItem("yas_phone", cleanPhone(row.phone || normalized));
-          }
-          phoneBox.classList.add("hidden");
-          changePhoneBtn.classList.remove("hidden");
-          setMsg(
-            row.is_new_customer
-              ? "تم ربط بطاقتك! انتظر الكاشير لإضافة الختم."
-              : "أهلاً بعودتك! تم التعرف على بطاقتك تلقائياً.",
-            true
-          );
-          await subscribeCard(row.card_code);
-        } else {
-          phoneBox.classList.remove("hidden");
-          setMsg("أول مرة تزورنا؟ أدخل رقم هاتفك لربط بطاقتك مرة واحدة.");
+      const row = Array.isArray(data) ? data[0] : data;
+      if (row?.card_code) {
+        localStorage.setItem("yas_card_code", row.card_code);
+        if (row.phone || normalized) {
+          localStorage.setItem("yas_phone", cleanPhone(row.phone || normalized));
         }
-      } catch (_) {
-        applyLocalFallback("offline");
+        phoneBox.classList.add("hidden");
+        changePhoneBtn.classList.remove("hidden");
+        setMsg(
+          row.is_new_customer
+            ? "تم ربط بطاقتك! انتظر الكاشير لإضافة الختم."
+            : "أهلاً بعودتك! تم التعرف على بطاقتك تلقائياً.",
+          true
+        );
+        await subscribeCard(row.card_code);
+      } else {
+        phoneBox.classList.remove("hidden");
+        setMsg("أول مرة تزورنا؟ أدخل رقم هاتفك لربط بطاقتك مرة واحدة.");
       }
     }
 
